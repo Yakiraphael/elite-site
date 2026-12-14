@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('elite-theme') || 'dark';
+          var sysLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var isLight = t === 'light' || (t === 'auto' && sysLight);
+          var root = document.documentElement;
+          root.classList.toggle('light', isLight);
+          root.style.colorScheme = isLight ? 'light' : 'dark';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://negishot.co.il; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; media-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <title>עילית ישראלית | Elite CIC</title>
+    <meta name="description" content="עילית ישראלית - מסגרת חינוכית-טיפולית לפיתוח מנהיגות הנוער דרך ספורט, חינוך ויזמות." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script defer src="https://negishot.co.il/cdn/widget.php?code=NGS_03988639DE3F"></script>
+  </body>
+</html>

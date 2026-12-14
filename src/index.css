@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Assistant:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 35% 10%;
+    --card: 0 0% 98%;
+    --card-foreground: 220 35% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 35% 10%;
+    --primary: 43 74% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 220 35% 10%;
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 43 74% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 88%;
+    --input: 220 15% 92%;
+    --ring: 43 74% 45%;
+    --radius: 0.5rem;
+
+    --navy: 220 35% 10%;
+    --navy-light: 220 30% 18%;
+    --gold: 43 74% 45%;
+    --gold-light: 43 74% 55%;
+    --gold-dark: 43 74% 32%;
+    --white: 0 0% 100%;
+    --cream: 220 20% 96%;
+
+    /* Transfer system UX tokens: authoritative navy + contrasting action color + soft alerts */
+    --action: 217 91% 55%;
+    --action-light: 217 91% 65%;
+    --action-foreground: 0 0% 100%;
+    --alert-error: 4 70% 60%;
+    --alert-error-bg: 4 70% 96%;
+    --alert-warning: 38 80% 55%;
+    --alert-warning-bg: 45 85% 95%;
+    --alert-success: 152 55% 42%;
+    --alert-success-bg: 152 55% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    direction: rtl;
+    overscroll-behavior: none;
+  }
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: 'Assistant', sans-serif;
+    transition: background-color .3s ease, color .3s ease;
+    overscroll-behavior: none;
+  }
+  html[lang="ar"] body { font-family: 'Cairo', 'Assistant', sans-serif; }
+  h1, h2, h3, h4 {
+    font-family: 'Assistant', sans-serif;
+    font-weight: 800;
+  }
+}
+
+.font-display {
+  font-family: 'Assistant', sans-serif;
+  font-weight: 800;
+}
+.font-body {
+  font-family: 'Assistant', sans-serif;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, hsl(43, 74%, 38%) 0%, hsl(43, 74%, 65%) 50%, hsl(43, 74%, 38%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navy-gradient {
+  background: linear-gradient(180deg, hsl(220, 20%, 97%) 0%, hsl(0, 0%, 100%) 100%);
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    hsla(220, 35%, 16%, 0.97) 0%,
+    hsla(220, 35%, 18%, 0.85) 50%,
+    hsla(220, 35%, 16%, 0.97) 100%
+  );
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(43, 74%, 52%), transparent);
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px hsla(43, 74%, 52%, 0.15);
+}
+
+.pillar-card {
+  background: #ffffff;
+  border: 1px solid hsl(220, 15%, 88%);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.pillar-card:hover {
+  border-color: hsla(43, 74%, 52%, 0.6);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, hsl(43, 74%, 38%) 0%, hsl(43, 74%, 70%) 50%, hsl(43, 74%, 38%) 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   THEMING SYSTEM — Semantic Design Tokens
+   ברירת מחדל: כהה (IFA navy/gold). html.light: ערכת יום בהירה.
+   הטוקנים מניעים מחלקות Tailwind: bg-surface, bg-panel, text-ink,
+   text-ink-muted, border-hairline, bg-brand, text-brand, וכו'.
+   שמירת ניגודיות WCAG: ביום — טקסט כהה על בהיר, זהב מוכה לניגוד טקסט.
+   ============================================================ */
+:root {
+  --surface: #0B0F1A;
+  --surface-alt: #070A12;
+  --panel: #121829;
+  --panel-alt: #1A2138;
+  --ink: #FFFFFF;
+  --ink-muted: rgba(255, 255, 255, 0.58);
+  --ink-faint: rgba(255, 255, 255, 0.38);
+  --hairline: rgba(255, 255, 255, 0.10);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --brand: #D4AF37;
+  --brand-ink: #0B0F1A;
+  --brand-soft: rgba(212, 175, 55, 0.10);
+  --brand-line: rgba(212, 175, 55, 0.30);
+  /* Match-state live accents (sports-tech status system) */
+  --live: #10B981;
+  --live-soft: rgba(16, 185, 129, 0.12);
+  --live-line: rgba(16, 185, 129, 0.34);
+  --pending: #F59E0B;
+  --pending-soft: rgba(245, 158, 11, 0.12);
+  --pending-line: rgba(245, 158, 11, 0.34);
+  --disputed: #F43F5E;
+  --disputed-soft: rgba(244, 63, 94, 0.12);
+  --disputed-line: rgba(244, 63, 94, 0.34);
+  color-scheme: dark;
+}
+
+html.light {
+  --surface: #F1F5F9;
+  --surface-alt: #E2E8F0;
+  --panel: #FFFFFF;
+  --panel-alt: #F8FAFC;
+  --ink: #0F172A;
+  --ink-muted: rgba(15, 23, 42, 0.62);
+  --ink-faint: rgba(15, 23, 42, 0.42);
+  --hairline: rgba(15, 23, 42, 0.10);
+  --hairline-strong: rgba(15, 23, 42, 0.18);
+  --brand: #A6802B;      /* זהב מוכה — עובר ניגודיות AA על לבן */
+  --brand-ink: #FFFFFF;
+  --brand-soft: rgba(166, 128, 43, 0.10);
+  --brand-line: rgba(166, 128, 43, 0.32);
+  color-scheme: light;
+}
+
+/* התאמת נכסים גרפיים ליום: טקסט זהב-גרדיאנט וגרדיאנט נייבי */
+html.light .gold-gradient {
+  background: linear-gradient(135deg, #8A6A1E 0%, #B8902C 50%, #8A6A1E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html.light .navy-gradient {
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+}
+
+/* בורר ערכת הנושא — כרום מותאם-נושא */
+.theme-switcher { background: var(--panel-alt); border: 1px solid var(--hairline); }
+.theme-switcher button { color: var(--ink-muted); }
+.theme-switcher button:hover { background: var(--hairline); color: var(--ink); }
+.theme-switcher button.is-active { background: var(--brand); color: var(--brand-ink); }
+
+/* תגובת ריחוף כפתור זהב ראשי — שמירה על עומק בשתי הערכות */
+.bg-brand:hover { filter: brightness(1.08); }
+
+/* ============================================================
+   ELITE ISRAELI · Premium Sports-Tech UI Kit
+   שפת עיצוב: פחם עמוק + זהב מוקפד + מערכת סטטוס חיה.
+   ============================================================ */
+.tabnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.glass-nav { background: rgba(11,15,26,0.70); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: blur(14px); }
+.glass-light { background: rgba(255,255,255,0.72); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ring-focus:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+
+/* מד מסך-בכניסה (navbar): קו זהב דק שזורם מתחת לגבול העליון */
+.nav-edge { background: linear-gradient(90deg, transparent 0%, var(--brand) 50%, transparent 100%); height: 1px; opacity: 0.5; }
+
+/* כרטיס ראשי שקוף-למחצה (זכוכית כהה) לפורטלים ולוחות בקרה */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(18,24,41,0.72) 0%, rgba(11,15,26,0.72) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hairline);
+}
+
+/* נקודת סטטוס חיה — למצבי תיאום/אימות */
+.live-dot { position: relative; display: inline-flex; height: 0.5rem; width: 0.5rem; }
+.live-dot::before { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--live); opacity: 0.6; animation: live-ping 1.6s cubic-bezier(0,0,0.2,1) infinite; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--live); }
+@keyframes live-ping { 75%,100% { transform: scale(2.2); opacity: 0; } }
+
+/* ============================================================
+   מעבר עדין וחלק בין מצבי תצוגה (כהה ↔ בהיר)
+   מופעל רק בעת החלפת תמה דרך class זמני (theme-anim) שמוסיף
+   ThemeProvider ל-0.5s — כדי לא להאט ריחופים בשגרה.
+   ============================================================ */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease,
+    fill .35s ease, box-shadow .35s ease, outline-color .35s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-anim, html.theme-anim * { transition: none !important; }
+}
+
+/* ============================================================
+   iOS MOBILE READINESS
+   ============================================================ */
+button, nav, [role="navigation"], [role="button"], a {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.safe-area-top { padding-top: env(safe-area-inset-top); }
+.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Enlarge small touch targets to 44px minimum on mobile/touch devices */
+@media (max-width: 768px) {
+  .touch-44 {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px !important;
+  }
+}
