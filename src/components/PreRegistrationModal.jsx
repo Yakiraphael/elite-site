@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { X, Send, Loader2, CheckCircle2 } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { sendForm } from '@/lib/sendForm';
 
 const ROLE_OPTIONS = ['שחקן', 'מאמן', 'הורה', 'סקאוטר / מועדון', 'מנהל מקצועי', 'אחר'];
 
@@ -16,7 +16,11 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
     if (!form.full_name || !form.email || !form.role_interest) return;
     setSubmitting(true);
     try {
-      await base44.entities.PreRegistration.create(form);
+      await sendForm(`רישום מקדים — ${form.full_name}`, {
+        'שם מלא': form.full_name, 'מייל': form.email, 'טלפון': form.phone,
+        'תחום עניין': form.role_interest, 'מועדון': form.club_name, 'הודעה': form.message,
+        _replyto: form.email,
+      });
       setSent(true);
     } catch (e) {
       console.error(e);

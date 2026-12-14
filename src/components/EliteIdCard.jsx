@@ -3,7 +3,7 @@ import FootballBalls from './player/FootballBalls';
 import TierBadge from './player/TierBadge';
 import { EVALUATION_CATEGORIES, scoreToTier } from '@/lib/evaluationEngine';
 
-const LOGO_URL = 'https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png';
+const LOGO_URL = `${import.meta.env.BASE_URL}images/d4c51af10_OfficialLogo-noBG.png`;
 
 // Hebrew position -> short role code
 export const POSITION_MAP = {

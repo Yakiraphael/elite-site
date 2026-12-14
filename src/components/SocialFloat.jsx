@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { Mail, MessageCircle, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const FacebookIcon = () => (
@@ -30,7 +30,7 @@ const socials = [
   { icon: FacebookIcon, href: 'https://www.facebook.com/elite.cic/', label: 'פייסבוק', color: 'hover:bg-blue-600' },
   { icon: LinkedInIcon, href: 'https://www.linkedin.com/company/elite-cic', label: 'לינקדאין', color: 'hover:bg-blue-700' },
   { icon: InstagramIcon, href: 'https://www.instagram.com/elite.israeli.cic/', label: 'אינסטגרם', color: 'hover:bg-pink-600' },
-  { icon: WhatsAppIcon, href: 'https://wa.me/9725090518', label: 'וואטסאפ', color: 'hover:bg-green-600' },
+  { icon: WhatsAppIcon, href: 'https://wa.me/972509080518', label: 'וואטסאפ', color: 'hover:bg-green-600' },
   { icon: Mail, href: 'mailto:yakirkarmel@gmail.com', label: 'מייל', color: 'hover:bg-gold' },
 ];
 
@@ -51,6 +51,7 @@ export default function SocialFloat() {
             exit={{ opacity: 0, y: 10, scale: 0.8 }}
             transition={{ delay: i * 0.06 }}
             title={s.label}
+            aria-label={s.label}
             className={`w-11 h-11 rounded-full bg-navy border border-gold/30 text-gold flex items-center justify-center shadow-lg ${s.color} hover:text-white hover:border-transparent transition-all duration-200`}
           >
             <s.icon />
@@ -60,11 +61,12 @@ export default function SocialFloat() {
 
       <button
         onClick={() => setOpen(o => !o)}
+        aria-label={open ? 'סגירת רשתות חברתיות' : 'רשתות חברתיות ויצירת קשר'}
+        title="רשתות חברתיות ויצירת קשר"
+        aria-expanded={open}
         className="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gold text-white flex items-center justify-center shadow-xl hover:bg-gold-light transition-all duration-300"
       >
-        <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.2 }} className="text-xl font-bold leading-none">
-          {open ? '✕' : '⇡'}
-        </motion.span>
+        {open ? <X size={22} /> : <MessageCircle size={22} />}
       </button>
     </div>
   );
