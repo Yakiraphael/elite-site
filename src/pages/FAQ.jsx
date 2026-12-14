@@ -133,7 +133,7 @@ export default function FAQ() {
         <div className="mt-12 bg-gradient-to-l from-[#D4AF37]/10 to-transparent border border-[#D4AF37]/20 rounded-lg p-6 text-center">
           <h3 className="text-white font-black text-lg mb-2">לא מצאת את התשובה?</h3>
           <p className="text-white/50 text-sm mb-4">צוות התמיכה שלנו זמין לעזור</p>
-          <a href="/#contact" className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-6 py-3 rounded-sm hover:bg-amber-400 transition-colors">
+          <a href={`${import.meta.env.BASE_URL}#contact`} className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-6 py-3 rounded-sm hover:bg-amber-400 transition-colors">
             <Send size={15} /> צור קשר
           </a>
         </div>

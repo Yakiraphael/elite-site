@@ -23,8 +23,13 @@ jobs:
         with:
           node-version: 20
           cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
+      # Empty base path on the custom domain, /elite-site/ on the temporary github.io address
       - run: npm run build
+        env:
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
       # Serve the app for any path (e.g. /faq) on GitHub Pages
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
