@@ -3,14 +3,14 @@ import { useState, useEffect } from 'react';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 import SecurityBadge from './SecurityBadge';
 
-const LOGO = 'https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png';
+const LOGO = `${import.meta.env.BASE_URL}images/d4c51af10_OfficialLogo-noBG.png`;
 
 const BG_IMAGES = [
-'https://media.base44.com/images/public/69fafcd4c8e6ad563cb577b8/f76cf2c20_generated_image.png',
-'https://media.base44.com/images/public/69fafcd4c8e6ad563cb577b8/c86a77f00_generated_image.png',
-'https://media.base44.com/images/public/69fafcd4c8e6ad563cb577b8/a12a41045_generated_image.png',
-'https://media.base44.com/images/public/69fafcd4c8e6ad563cb577b8/ab8bc775c_generated_image.png',
-'https://media.base44.com/images/public/69fafcd4c8e6ad563cb577b8/6301d5613_generated_image.png'];
+`${import.meta.env.BASE_URL}images/f76cf2c20_generated_image.png`,
+`${import.meta.env.BASE_URL}images/c86a77f00_generated_image.png`,
+`${import.meta.env.BASE_URL}images/a12a41045_generated_image.png`,
+`${import.meta.env.BASE_URL}images/ab8bc775c_generated_image.png`,
+`${import.meta.env.BASE_URL}images/6301d5613_generated_image.png`];
 
 export default function HeroSection() {
   const s = useHomeStrings();

@@ -11,7 +11,7 @@ export default function EliteIdShowcase() {
   const s = useHomeStrings();
   const DEMO = {
     name: s.eliteId.demoName, eliteId: 'ELITE-2026-0042', position: s.eliteId.demoPos, age: 16,
-    avatarUrl: 'https://media.base44.com/images/public/69fafcd4c8e6ad563cb577b8/e80f625a1_generated_image.png',
+    avatarUrl: `${import.meta.env.BASE_URL}images/e80f625a1_generated_image.png`,
     stats: { technique: 4, game_intelligence: 4, physicality: 3, decision_making: 5, mentality: 5 },
   };
   const [stats, setStats] = useState({ ...DEMO.stats });

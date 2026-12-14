@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { sendForm } from '@/lib/sendForm';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
 import { CONTACT_EMAIL as RECIPIENT } from '@/config';
@@ -20,9 +20,13 @@ export default function ContactSection() {
     const subject = `${s.contact.emailSubject} — ${form.name}`;
     const body = `${s.contact.emailBody}\n\n${f.name}: ${form.name}\n${f.phone}: ${form.phone}\n${f.email}: ${form.email}\n${f.role}: ${form.role || f.notSpecified}\n\n${f.message}:\n${form.message}`.trim();
     try {
-      await base44.integrations.Core.SendEmail({ to: RECIPIENT, subject, body });
+      await sendForm(subject, {
+        [f.name]: form.name, [f.phone]: form.phone, [f.email]: form.email,
+        [f.role]: form.role || f.notSpecified, [f.message]: form.message,
+        _replyto: form.email,
+      });
     } catch {
-      // Sending through the system failed: open the visitor's mail app instead
+      // Sending failed: open the visitor's mail app instead
       window.location.href = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
     setStatus('success');
@@ -55,8 +59,8 @@ export default function ContactSection() {
               <h3 className="font-display text-lg font-black text-navy mb-5">{s.contact.infoTitle}</h3>
               <div className="space-y-4">
                 {[
-                  { icon: Mail, label: s.contact.email, value: 'info@elite-cic.com' },
-                  { icon: Phone, label: s.contact.phone, value: '[removed]' },
+                  { icon: Mail, label: s.contact.email, value: RECIPIENT, href: `mailto:${RECIPIENT}` },
+                  { icon: Phone, label: s.contact.phone, value: '[removed]', href: 'tel:[removed]' },
                   { icon: MapPin, label: s.contact.area, value: s.contact.areaValue },
                 ].map(item => (
                   <div key={item.label} className="flex items-start gap-3">
@@ -65,7 +69,9 @@ export default function ContactSection() {
                     </div>
                     <div>
                       <span className="font-body text-xs text-gold font-bold tracking-wide">{item.label}</span>
-                      <p className="font-body text-sm text-slate-600 mt-0.5">{item.value}</p>
+                      {item.href
+                        ? <a href={item.href} dir="ltr" className="block font-body text-sm text-slate-600 mt-0.5 hover:text-gold underline-offset-2 hover:underline">{item.value}</a>
+                        : <p className="font-body text-sm text-slate-600 mt-0.5">{item.value}</p>}
                     </div>
                   </div>
                 ))}
