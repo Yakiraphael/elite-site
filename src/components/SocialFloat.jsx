@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Mail, MessageCircle, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePageStrings } from '@/lib/i18n/homeStrings';
 
 const FacebookIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -26,19 +27,21 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-const socials = [
-  { icon: FacebookIcon, href: 'https://www.facebook.com/elite.cic/', label: 'פייסבוק', color: 'hover:bg-blue-600' },
-  { icon: LinkedInIcon, href: 'https://www.linkedin.com/company/elite-cic', label: 'לינקדאין', color: 'hover:bg-blue-700' },
-  { icon: InstagramIcon, href: 'https://www.instagram.com/elite.israeli.cic/', label: 'אינסטגרם', color: 'hover:bg-pink-600' },
-  { icon: WhatsAppIcon, href: 'https://wa.me/972509080518', label: 'וואטסאפ', color: 'hover:bg-green-600' },
-  { icon: Mail, href: 'mailto:yakirkarmel@gmail.com', label: 'מייל', color: 'hover:bg-gold' },
+const SOCIALS = [
+  { icon: FacebookIcon, href: 'https://www.facebook.com/elite.cic/', key: 'facebook', color: 'hover:bg-blue-600' },
+  { icon: LinkedInIcon, href: 'https://www.linkedin.com/company/elite-cic', key: 'linkedin', color: 'hover:bg-blue-700' },
+  { icon: InstagramIcon, href: 'https://www.instagram.com/elite.israeli.cic/', key: 'instagram', color: 'hover:bg-pink-600' },
+  { icon: WhatsAppIcon, href: 'https://wa.me/972509080518', key: 'whatsapp', color: 'hover:bg-green-600' },
+  { icon: Mail, href: 'mailto:yakirkarmel@gmail.com', key: 'mail', color: 'hover:bg-gold' },
 ];
 
 export default function SocialFloat() {
   const [open, setOpen] = useState(false);
+  const { social: t } = usePageStrings();
+  const socials = SOCIALS.map(x => ({ ...x, label: t[x.key] }));
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 flex flex-col-reverse items-center gap-3" dir="rtl">
+    <div className="fixed bottom-6 left-6 z-50 flex flex-col-reverse items-center gap-3">
       <AnimatePresence>
         {open && socials.map((s, i) => (
           <motion.a
@@ -61,8 +64,8 @@ export default function SocialFloat() {
 
       <button
         onClick={() => setOpen(o => !o)}
-        aria-label={open ? 'סגירת רשתות חברתיות' : 'רשתות חברתיות ויצירת קשר'}
-        title="רשתות חברתיות ויצירת קשר"
+        aria-label={open ? t.close : t.open}
+        title={t.open}
         aria-expanded={open}
         className="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gold text-white flex items-center justify-center shadow-xl hover:bg-gold-light transition-all duration-300"
       >

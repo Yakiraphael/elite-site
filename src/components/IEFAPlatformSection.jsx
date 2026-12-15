@@ -13,6 +13,9 @@ const USER_COLORS = [
   { color: 'border-green-500/30 hover:border-green-400/60', iconColor: 'text-green-400', bg: 'bg-green-500/10' },
 ];
 
+// תחום העניין שנבחר מראש בטופס, לפי סוג המשתמש (שחקן / מועדון / הורה)
+const PREREG_ROLES = ['שחקן', 'סקאוטר / מועדון', 'הורה'];
+
 export default function IEFAPlatformSection() {
   const s = useHomeStrings();
   const [preRegRole, setPreRegRole] = useState(null);
@@ -81,7 +84,7 @@ export default function IEFAPlatformSection() {
                   </div>
                   <h4 className="text-white font-black text-lg mb-1">{ut.title}</h4>
                   <p className="text-white/50 text-xs leading-relaxed mb-5">{ut.desc}</p>
-                  <button onClick={() => setPreRegRole(ut.cta)}
+                  <button onClick={() => setPreRegRole(PREREG_ROLES[i] || '')}
                     className={`w-full text-center font-black text-sm py-3 rounded-sm transition-colors ${uc.featured ? 'bg-[#D4AF37] text-[#0D1B2A] hover:bg-amber-400' : 'border border-white/20 text-white hover:bg-white/5'}`}>
                     {ut.cta} →
                   </button>

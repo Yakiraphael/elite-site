@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import FootballBalls from './player/FootballBalls';
 import TierBadge from './player/TierBadge';
 import { EVALUATION_CATEGORIES, scoreToTier } from '@/lib/evaluationEngine';
+import { usePageStrings } from '@/lib/i18n/homeStrings';
 
 const LOGO_URL = `${import.meta.env.BASE_URL}images/d4c51af10_OfficialLogo-noBG.png`;
 
@@ -16,6 +17,9 @@ export const POSITION_MAP = {
   'קשר התקפי': 'CAM',
   'חלוץ צד': 'WG',
   'חלוץ': 'ST',
+  // Arabic / English labels used by the demo card
+  'وسط هجومي': 'CAM',
+  'Attacking Midfielder': 'CAM',
 };
 
 // Re-export the 5 standardized evaluation categories (1-5 scale)
@@ -77,7 +81,7 @@ function rgba(c, a = 1) { return `rgba(${c.r},${c.g},${c.b},${a})`; }
  * No raw numeric scores exposed; visual proxies only (FootballBalls + TierBadge A5-B1).
  */
 export default function EliteIdCard({
-  name = 'שחקן',
+  name,
   eliteId = 'ELITE-2026-0000',
   position = 'קשר',
   stats = {},
@@ -87,6 +91,7 @@ export default function EliteIdCard({
   city,
   categoryLabels,
 }) {
+  const { card: t } = usePageStrings();
   const overall = rating != null ? rating : computeOverall(stats);
   const posCode = POSITION_MAP[position] || '—';
   const tier = scoreToTier(overall ?? 0);
@@ -123,7 +128,7 @@ export default function EliteIdCard({
           className="relative flex items-center justify-between px-5 py-2.5 border-b"
           style={{ background: `linear-gradient(90deg, ${rgba(c, 0.15)}, ${rgba(c, 0.05)})`, borderColor: rgba(c, 0.25), transition }}
         >
-          <img src={LOGO_URL} alt="עילית ישראלית" className="h-6 w-auto" />
+          <img src={LOGO_URL} alt={t.logoAlt} className="h-6 w-auto" />
           <span className="text-[9px] font-black tracking-[0.25em]" style={{ color: rgba(c, 0.9), transition }}>ELITE ID</span>
         </div>
 
@@ -135,24 +140,24 @@ export default function EliteIdCard({
               style={{ background: `linear-gradient(135deg, ${rgba(c, 0.2)}, ${rgba(c, 0.05)})`, border: `1.5px solid ${rgba(c, 0.5)}`, transition }}
             >
               <TierBadge tier={tier} size="sm" />
-              <span className="text-[8px] font-black tracking-widest mt-1.5" style={{ color: rgba(c, 0.6), transition }}>דירוג</span>
+              <span className="text-[8px] font-black tracking-widest mt-1.5" style={{ color: rgba(c, 0.6), transition }}>{t.rating}</span>
             </div>
 
             <div
               className="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 shadow-lg"
               style={{ border: `2px solid ${rgba(c, 0.5)}`, background: `linear-gradient(135deg, ${rgba(c, 0.1)}, #0A1422)`, transition }}
             >
-              {avatarUrl ? <img src={avatarUrl} alt={name} className="w-full h-full object-cover" /> : <span className="text-2xl">⚽</span>}
+              {avatarUrl ? <img src={avatarUrl} alt={name || t.defaultName} className="w-full h-full object-cover" /> : <span className="text-2xl">⚽</span>}
             </div>
 
-            <div className="flex-1 text-right min-w-0">
+            <div className="flex-1 text-end min-w-0">
               <div className="flex items-center justify-end gap-1.5 text-[10px] font-bold text-white/50">
-                <span>🇮🇱 ישר</span>
+                <span>{t.country}</span>
                 <span className="px-1.5 py-0.5 rounded font-black tracking-wider" style={{ background: rgba(c, 0.15), color: rgba(c, 0.95), transition }}>{posCode}</span>
               </div>
-              <div className="text-white font-black text-sm leading-tight mt-1 truncate">{name}</div>
+              <div className="text-white font-black text-sm leading-tight mt-1 truncate">{name || t.defaultName}</div>
               <div className="text-white/35 text-[10px] mt-0.5">
-                {age != null && <>גיל {age}</>}
+                {age != null && <>{t.age} {age}</>}
                 {age != null && city && ' · '}
                 {city}
               </div>

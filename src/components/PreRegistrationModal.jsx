@@ -2,10 +2,13 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { X, Send, Loader2, CheckCircle2 } from 'lucide-react';
 import { sendForm } from '@/lib/sendForm';
+import { usePageStrings } from '@/lib/i18n/homeStrings';
 
-const ROLE_OPTIONS = ['שחקן', 'מאמן', 'הורה', 'סקאוטר / מועדון', 'מנהל מקצועי', 'אחר'];
+// הערכים נשלחים לצוות בעברית; התוויות מוצגות בשפת האתר
+const ROLE_VALUES = ['שחקן', 'מאמן', 'הורה', 'סקאוטר / מועדון', 'מנהל מקצועי', 'אחר'];
 
 export default function PreRegistrationModal({ onClose, initialRole = '' }) {
+  const { preReg: t, dir } = usePageStrings();
   const [form, setForm] = useState({ full_name: '', email: '', phone: '', role_interest: initialRole, club_name: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -33,50 +36,50 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
         className="w-full max-w-md rounded-lg p-6 md:p-8 bg-[#1B263B] border border-white/10"
-        onClick={e => e.stopPropagation()} dir="rtl"
+        onClick={e => e.stopPropagation()} dir={dir}
       >
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-black text-lg text-white">רישום מקדים למערכת ההעברות</h3>
-          <button onClick={onClose} aria-label="סגירה"><X size={18} className="text-white/40" /></button>
+          <h3 className="font-black text-lg text-white">{t.title}</h3>
+          <button onClick={onClose} aria-label={t.close}><X size={18} className="text-white/40" /></button>
         </div>
 
         {sent ? (
           <div className="text-center py-6">
             <CheckCircle2 size={36} className="mx-auto mb-4 text-green-400" />
-            <p className="text-white text-sm font-bold">תודה שנרשמת למערכת, ברגע שהמערכת תצא נודיע לך אפילו לפני :)</p>
-            <button onClick={onClose} className="mt-6 text-sm font-bold text-[#D4AF37]">סגור</button>
+            <p className="text-white text-sm font-bold">{t.successText}</p>
+            <button onClick={onClose} className="mt-6 text-sm font-bold text-[#D4AF37]">{t.successClose}</button>
           </div>
         ) : (
           <div className="space-y-3">
             <p className="text-white/50 text-xs leading-relaxed mb-2">
-              מערכת ההעברות נמצאת כעת בשלבי פיתוח מתקדמים ותושק בקרוב. השאירו פרטים ותהיו הראשונים לדעת ולקבל גישה מוקדמת.
+              {t.intro}
             </p>
             <div>
-              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">שם מלא *</label>
-              <input name="full_name" value={form.full_name} onChange={handleChange} placeholder="ישראל ישראלי"
+              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{t.name}</label>
+              <input name="full_name" value={form.full_name} onChange={handleChange} placeholder={t.namePlaceholder}
                 className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
             </div>
             <div>
-              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">מייל *</label>
+              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{t.email}</label>
               <input name="email" dir="ltr" value={form.email} onChange={handleChange} placeholder="you@email.com"
                 className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
             </div>
             <div>
-              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">טלפון</label>
+              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{t.phone}</label>
               <input name="phone" dir="ltr" value={form.phone} onChange={handleChange} placeholder="05X-XXXXXXX"
                 className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
             </div>
             <div>
-              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">תחום עניין *</label>
+              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{t.role}</label>
               <select name="role_interest" value={form.role_interest} onChange={handleChange}
                 className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60">
-                <option value="">בחר...</option>
-                {ROLE_OPTIONS.map(r => <option key={r} value={r}>{r}</option>)}
+                <option value="">{t.choose}</option>
+                {ROLE_VALUES.map((r, i) => <option key={r} value={r}>{t.roles[i]}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">שם מועדון (אם רלוונטי)</label>
-              <input name="club_name" value={form.club_name} onChange={handleChange} placeholder="אופציונלי"
+              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{t.club}</label>
+              <input name="club_name" value={form.club_name} onChange={handleChange} placeholder={t.clubPlaceholder}
                 className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
             </div>
             <button
@@ -84,7 +87,7 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
               disabled={!form.full_name || !form.email || !form.role_interest || submitting}
               className="w-full font-black text-sm py-3 rounded-sm flex items-center justify-center gap-2 disabled:opacity-40 transition-all bg-[#D4AF37] text-[#0D1B2A] hover:bg-amber-400"
             >
-              {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} הרשמה מקדימה
+              {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} {t.submit}
             </button>
           </div>
         )}

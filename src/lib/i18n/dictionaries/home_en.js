@@ -11,7 +11,7 @@ export default {
     badge: 'Public Benefit Company · 2025',
     title1: 'Educational & Therapeutic Framework',
     title2: 'for Youth Leadership Development',
-    subtitle: 'Elite Israeli specializes in leading personal development, mental resilience and operational excellence for periphery youth — through a unique blend of sport, education and entrepreneurship.',
+    subtitle: 'Elite Israeli specializes in leading personal development, mental resilience and operational excellence for youth in Israel\'s periphery — through a unique blend of sport, education and entrepreneurship.',
     btnVision: 'Our Vision & Mission', btnPartnership: 'Strategic Partnership',
     btnRegister: '⚽ Register as Elite Player',
     btnVisionAria: 'Scroll to vision and mission', btnContactAria: 'Scroll to contact',
@@ -20,7 +20,7 @@ export default {
   mission: {
     badge: 'Guiding Philosophy',
     title1: 'Strategic Mission', title2: '& Methodology',
-    intro: 'Elite Israeli (PBC), founded in 2025, operates a unique educational-therapeutic framework combining competitive sports, leadership development, mental resilience, financial literacy and entrepreneurship — within a structured, measurable framework for periphery youth in Israel.',
+    intro: 'Elite Israeli (PBC), founded in 2025, operates a unique educational-therapeutic framework combining competitive sports, leadership development, mental resilience, financial literacy and entrepreneurship — within a structured, measurable framework for youth in Israel\'s periphery.',
     p1: 'Change', p1En: 'Transformation',
     p1Desc: 'Breaking the cycle of social risk through a structured environment of change — where every teen is identified as a strategic asset to society.',
     p2: 'Belief', p2En: 'Belief',
@@ -41,7 +41,7 @@ export default {
       { value: '387', label: 'Annual intervention hours per teen in the program' },
       { value: '+50%', label: 'Improvement in mental resilience after one year of participation' },
       { value: '3.4x', label: 'Increase in chances of joining a competitive sports framework' },
-      { value: '1,020', label: 'At-risk youth treated per year' },
+      { value: '1,020', label: 'At-risk youth we work with each year' },
     ],
   },
   programs: {
@@ -50,8 +50,8 @@ export default {
     intro: 'Three complementary programs at different scales — from the neighborhood to the national level — all built on the same holistic model: sport, mental development and life skills.',
     items: [
       {
-        tag: 'Program 1', title: 'National "Elite" League for At-Risk Youth', subtitle: 'Through Municipal Authorities',
-        summary: 'Expanding our holistic model to the municipal and national level — an 11v11 football league based on cooperation with welfare departments in local authorities, for youth in welfare cases.',
+        tag: 'Program 1', title: 'National "Elite" League for At-Risk Youth', subtitle: 'Through Local Authorities',
+        summary: 'Expanding our holistic model to the municipal and national level — an 11v11 football league based on cooperation with welfare departments in local authorities, for youth known to municipal welfare services.',
         points: [
           'Neighborhood teams representing a district in the municipality, creating belonging and community identity',
           'Recruitment and referral in cooperation with welfare departments — targeted response for the youth most in need of support',
@@ -104,7 +104,7 @@ export default {
       { subtitle: 'SSOT Engine', title: 'Single Source of Truth', desc: 'The UnifiedReport system unifies all field reports into one source of truth — automated aggregation of 5 standardized evaluation categories with evaluator weighting (1.0/0.5/0.0) by familiarity level.' },
       { subtitle: 'Zero-Numbers Law', title: 'The Zero-Numbers Rule', desc: 'Zero raw numeric scores exposed — 5 unified categories (A5-B1) displayed as visual football balls and tier badges, instead of raw numerical averages.' },
       { subtitle: 'Youth-Only U10-U21', title: 'Youth-Only Architecture', desc: 'The system is restricted to youth age groups U10 through U21 only — adult players are strictly prohibited, including a dedicated youth transfer system with guardian OTP protection.' },
-      { subtitle: 'Public DTO', title: 'Filtered Public DTO', desc: 'The public website receives data only through the public-league-data function — a filtering DTO that hides internal metrics and exposes only verified results and standings to the official site.' },
+      { subtitle: 'Secure Public Site', title: 'Only Verified Data Goes Public', desc: 'The public website shows only verified league results and standings. Internal metrics and players\' personal data stay inside the closed system and are never exposed to the public.' },
     ],
     joinBadge: 'Join Today', joinTitle: 'Choose Your Path', joinSubtitle: '3 user types, a dedicated interface for each',
     userTypes: [
@@ -139,15 +139,15 @@ export default {
     intro: 'Every initiative and program is connected to measurable impact indicators — a unified framework ensuring transparency, efficiency and verifiable results for all stakeholders: authorities, education system, philanthropic entities and social investors.',
     items: [
       { title: 'A Home for Life', subtitle: 'Community Center for Youth', desc: 'Establishing a permanent, professional community center for periphery youth — a structured development space where talent is identified, nurtured and managed to its fullest potential.' },
-      { title: 'Regional Youth Leagues', subtitle: 'Institutionalized Competition', desc: 'Establishing official regional youth leagues in the North, South and Center — competitive platforms serving as talent and leadership extraction engines.' },
+      { title: 'Regional Youth Leagues', subtitle: 'Structured Competition', desc: 'Establishing official regional youth leagues in the North, South and Center — competitive platforms that drive the discovery and development of talent and leadership.' },
       { title: 'Elite House', subtitle: 'Professional Alumni Network', desc: 'Building an alumni platform — "Elite House" — connecting former achievers with mentoring, consulting and professional pathway roles across diverse fields.' },
       { title: 'Elite Competitive Team', subtitle: 'Social Proof of Concept', desc: 'Establishing a senior sports team staffed entirely by program alumni — a live model proving the effectiveness of investment in institutional human development.' },
       { title: 'Professional Recruitment Pathways', subtitle: 'From the Pitch to a Career', desc: 'Developing structured pathways for recruiting outstanding players to professional leagues — removing barriers and creating real social and economic mobility.' },
-      { title: 'Leadership Development', subtitle: 'Community Succession Generation', desc: 'A structured leadership development program training the next generation for management, mentoring and community responsibility roles — with professional, measurable tools.' },
+      { title: 'Leadership Development', subtitle: 'The Next Generation of Community Leaders', desc: 'A structured leadership development program training the next generation for management, mentoring and community responsibility roles — with professional, measurable tools.' },
       { title: 'Mental Resilience & NLP', subtitle: 'Operational Excellence', desc: 'Implementing NLP programs, psychological resilience and high-performance awareness — a psychological-educational toolkit used by the global sporting elite.' },
       { title: 'Entrepreneurship Incubator', subtitle: 'Business & Social Ventures', desc: 'A structured business entrepreneurship program accompanying youth in developing, planning and launching ventures — a practical approach to leadership thinking and business management.' },
       { title: 'Financial Literacy', subtitle: 'Economic Independence', desc: 'Teaching personal financial management, investing and economic independence — breaking intergenerational poverty cycles through practical financial education.' },
-      { title: 'Measurable Community Impact', subtitle: 'National Impact Effect', desc: 'Measuring success by proven social impact indicators — reducing dropout, increasing employment, and changing social mobility indices across the periphery.' },
+      { title: 'Measurable Community Impact', subtitle: 'Nationwide Impact', desc: 'Measuring success by proven social impact indicators — reducing dropout, increasing employment, and changing social mobility indices across the periphery.' },
     ],
   },
   transfers: {
@@ -175,7 +175,7 @@ export default {
     ],
     protectionYTitle: 'Full Protection of Minors', protectionATitle: 'Full Financial Security',
     protectionYDesc: 'The offer does not go directly to the teen. Direct contact with a minor is completely blocked. All communication goes through "Elite Israeli" management and guardian OTP approval.',
-    protectionADesc: 'The transfer file remains locked until commission payment is verified. Double verification with the Football Association (IFA) — in registration and after transfer closure.',
+    protectionADesc: 'The transfer file remains locked until commission payment is verified. Double verification with the Football Association (IFA) — at registration and after the transfer closes.',
     protectionNote: 'The system complies with strict privacy standards and advanced information security standards, including data encryption, storage on SOC 2 and ISO 27001 certified servers, and role-based access controls.',
     waitlistBtn: 'Join the Waitlist',
   },
@@ -200,8 +200,8 @@ export default {
     members: [
       { name: 'Yakir Raphael Karmel', title: 'Founder & CEO', desc: 'Social-tech entrepreneur, youth entrepreneurship center manager and expert in leading multi-sector educational programs in the field. Leads systemic change at the intersection of education, sports and technology.', tags: ['Social Entrepreneurship', 'Leadership Development', 'Education Programs'] },
       { name: 'Naor Shir', title: 'Founder & Deputy CEO', desc: 'Social-business entrepreneur, analyst coach and scout in cooperation with international agencies. Brings unique expertise bridging community with business strategy and building scalable impact engines.', tags: ['Business Development', 'Sports Analysis', 'International Scouting'] },
-      { name: 'Or Mani', title: 'VP Operations', desc: 'Expert in operational management, employee recruitment and business management and negotiation. Responsible for operational excellence, building organizational infrastructure and core process optimization.', tags: ['Operational Management', 'Organizational Excellence', 'HR & Recruitment'] },
-      { name: 'Shalo Hen', title: 'VP Projects', desc: 'IDF officer, certified mental coach, NLP master and social entrepreneur. Leads complex projects from strategic planning through field execution — with emphasis on mental resilience and personal development.', tags: ['NLP Master', 'Mental Coaching', 'Project Management'] },
+      { name: 'Or Mani', title: 'VP Operations', desc: 'Expert in operational management, recruitment, business management and negotiation. Responsible for operational excellence, building organizational infrastructure and core process optimization.', tags: ['Operational Management', 'Organizational Excellence', 'HR & Recruitment'] },
+      { name: 'Shalev Hen', title: 'VP Projects', desc: 'IDF officer, certified mental coach, NLP master and social entrepreneur. Leads complex projects from strategic planning through field execution — with emphasis on mental resilience and personal development.', tags: ['NLP Master', 'Mental Coaching', 'Project Management'] },
       { name: 'Matan Rabinovich', title: 'VP Youth', desc: 'Former officer, proven experience leading teams in high-pressure environments and driving field operations. Leads youth relations, mentoring and program execution directly in the field.', tags: ['Team Leadership', 'Field Operations', 'Youth Mentoring'] },
     ],
     quote: 'Happiness is not in the possession of money but in the process you went through to achieve it — in the thrill of effort.',
@@ -211,10 +211,10 @@ export default {
     badge: 'Planning & Execution', title: 'Roadmap',
     completed: 'Completed', active: 'In Progress', upcoming: 'Upcoming',
     phases: [
-      { phase: 'Phase A', title: 'Establishment & Infrastructure', period: '2025 — August 2026', status: 'completed', milestones: ['Company registration as PBC and meeting regulatory requirements', 'Forming senior management and building central team', 'Developing curriculum and impact metrics', 'Identifying pilot site and creating initial partnerships'] },
+      { phase: 'Phase A', title: 'Establishment & Infrastructure', period: '2025 — August 2026', status: 'completed', milestones: ['Registering the company as a PBC and meeting regulatory requirements', 'Forming senior management and building the core team', 'Developing curriculum and impact metrics', 'Identifying a pilot site and building initial partnerships'] },
       { phase: 'Phase B', title: 'Pilot & Validation', period: 'September 2026 — March 2027', status: 'active', milestones: ['Launching pilot program for first youth group (South)', 'Operating first regional youth league', 'Implementing NLP, mental resilience and leadership development program', 'Recruiting sponsorships and partnerships with businesses and authorities'] },
-      { phase: 'Phase C', title: 'Expansion & Scaling', period: 'April 2027 — 2028', status: 'upcoming', milestones: ['Expanding activities to Northern and Central regions', 'Laying cornerstone for Elite House — alumni center', 'Establishing senior team from program alumni', 'National media campaign and brand building'] },
-      { phase: 'Phase D', title: 'National Impact', period: '2028 — 2029', status: 'upcoming', milestones: ['First alumni recruited to professional leagues', 'Launching financial literacy and entrepreneurship incubator', 'Reaching 1,000+ measurably changed youth', 'Collaborations with the education system and welfare ministry'] },
+      { phase: 'Phase C', title: 'Expansion & Scaling', period: 'April 2027 — 2028', status: 'upcoming', milestones: ['Expanding activities to Northern and Central regions', 'Laying the cornerstone for Elite House — an alumni center', 'Establishing a senior team of program alumni', 'National media campaign and brand building'] },
+      { phase: 'Phase D', title: 'National Impact', period: '2028 — 2029', status: 'upcoming', milestones: ['First alumni recruited to professional leagues', 'Launching financial literacy and entrepreneurship incubator', 'Reaching 1,000+ young people with measurable change', 'Collaborations with the education system and welfare ministry'] },
     ],
   },
   contact: {
@@ -232,7 +232,7 @@ export default {
       { value: 'municipality', label: 'Local Authority' },
       { value: 'education', label: 'Education System' },
       { value: 'investor', label: 'Social Investor / Philanthropist' },
-      { value: 'corporate', label: 'Corporation / Entity' },
+      { value: 'corporate', label: 'Company / Corporation' },
       { value: 'media', label: 'Media / Press' },
       { value: 'club', label: 'Football Club / Scout' },
       { value: 'player', label: 'Player / Parent' },

@@ -3,60 +3,24 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SocialFloat from '../components/SocialFloat';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePageStrings } from '@/lib/i18n/homeStrings';
 import { ChevronDown, HelpCircle, ShieldCheck, CreditCard, Users, Send, Star, Baby, TrendingUp } from 'lucide-react';
 
-const FAQ_CATEGORIES = [
-  {
-    icon: Baby,
-    title: 'נוער וקטינים',
-    color: 'text-blue-400',
-    questions: [
-      { q: 'האם הרישום לשחקנים צעירים חינמי?', a: 'כן. כל שחקן נוער מקבל פרופיל בסיסי בחינם — הדמוקרטיזציה של הדאטה היא עקרון יסוד שלנו. שירותי פרימיום (Elite Pro) זמינים כאופציה נוספת להורים שרוצים דחיפה נוספת.' },
-      { q: 'מהי חובת האפוטרופוס ברישום?', a: 'כל נער חייב לשייך לפרופיל שלו את מספר הטלפון והמייל של ההורה האחראי. זוהי הגנה משפטית מלאה על קטינים — ללא אישור הורה בקוד OTP חד-פעמי, אף העברה לא יכולה להתקדם.' },
-      { q: 'האם מועדונים יכולים לפנות ישירות לנער?', a: 'לא. פנייה ישירה לקטין חסומה לחלוטין. מועדונים יכולים להגיש הצעה רשמית דרך Transfer Hub בלבד, עם חובת העלאת מסמך PDF. השחקן מקבל התראת צפייה, וההורה מקבל הודעה מאובטחת.' },
-      { q: 'מה הוא כרטיס ה-Elite ID?', a: 'כרטיס דיגיטלי עם מספר סידורי ייחודי (ELITE-2026-XXXX), נתונים פיזיים, ומדדי ביצועים (1-99) הכוללים את המדד הייחודי MENTAL — חוסן וקור רוח. הכרטיס מתעדכן בזמן אמת ע"י המאמנים.' },
-    ],
-  },
-  {
-    icon: TrendingUp,
-    title: 'בוגרים (18+)',
-    color: 'text-emerald-400',
-    questions: [
-      { q: 'מה ההבדל בין מערכת הנוער למערכת הבוגרים?', a: 'בוגרים מעל גיל 18 מקבלים פרופיל עצמאי לחלוטין — ללא חובת אפוטרופוס. ניתן לנהל צ׳אט ישיר עם סקאוטרים, לחתום דיגיטלית באופן עצמאי, ולסמן עצמך כ"שחקן חופשי" מוכן לחתימה מיידית.' },
-      { q: 'מהי עמלת התיווך של IEFA?', a: 'עמלה חסרת תקדים של 2% בלבד מכל חוזה בוגר שנסגר דרך ה-Transfer Hub — במקום 10%-15% שגוזרים סוכנים מסורתיים. חלק מהעמלה נתרם ישירות לחל"צ לסבסוד רישום ובדיקות רפואיות לילדי הפריפריה.' },
-      { q: 'מהו מנגנון ה-Escrow (בטוחה)?', a: 'בהעברת בוגרים, מסמכי השחרור להתאחדות נשארים חסומים עד שהמועדון משלם את עמלת IEFA דרך קישור תשלום מאובטח. רק לאחר אימות התשלום (PAID), המערכת משחררת את תיק ההעברה.' },
-      { q: 'איך המערכת מאמתת את סטטוס השחקן?', a: 'המערכת מבצעת אימות כפול מול ההתאחדות לכדורגל: ברישום (בדיקת כרטיס נקי) ולאחר סגירת העברה (מעקב עדכון שם הקבוצה באתר ההתאחדות). הסטטוס מתעדכן אוטומטית ל-Verified & Live.' },
-    ],
-  },
-  {
-    icon: CreditCard,
-    title: 'תמחור ומנויים',
-    color: 'text-[#D4AF37]',
-    questions: [
-      { q: 'כמה עולה מנוי מועדון?', a: 'מודל Seats: חבילת FREE (משתמש אחד, גישה לשחקנים בסיסיים בלבד), חבילת PRO (עד 5 משתמשים, פתיחת גישה לשחקני Elite) ב-1,500 ₪/חודש, וחבילת ENTERPRISE (משתמשים ללא הגבלה, גישה מלאה) במחיר מותאם. אין הגבלת הצעות — המועדון יכול לשלוח כמה הצעות שרוצה.' },
-      { q: 'מהי לוגיקת חומת התשלום (Paywall)?', a: 'ההגבלה היא על כמות המשתמשים (Seats) ועל דרג המציע (Tier). ב-FREE המועדון יכול להגיש הצעות רק לשחקנים בדרג בסיסי. ב-PRO ו-ENTERPRISE נפתחת הגישה ליהלומי האקדמיה המנטליים של עילית ישראלית. מועדון שרוצה לשים יד על הכישרון הבא — חייב להיות מנוי משלם.' },
-      { q: 'מה כולל מסלול Elite Pro?', a: 'מסלול פרימיום לשחקנים ב-49 ₪ בחודש. כולל דוח אנליטי מפורט ומודפס אחת לרבעון, גישה ליועץ מנטלי/תזונתי דיגיטלי, ושירותי עריכת וידאו (Highlight Reels) עם חצים גרפיים מקצועיים.' },
-      { q: 'האם יש מודל B2G לרשויות?', a: 'כן. IEFA מוכרת רישיונות דאשבורד שנתיים לעיריות ורשויות מקומיות ככלי EdTech למניעת נשירה ומעקב אחר חוסן בני הנוער בעיר.' },
-    ],
-  },
-  {
-    icon: ShieldCheck,
-    title: 'אבטחה ופרטיות',
-    color: 'text-red-400',
-    questions: [
-      { q: 'איך מוגנים נתוני השחקנים?', a: 'המערכת מאובטחת בהצפנה מלאה. נתוני קטינים מוגנים בשכבות נוספות — אין גישה לפרטי קשר של נערים, וכל פנייה עוברת דרך המערכת בלבד. חתימות דיגיטליות מאומתות בקוד OTP חד-פעני.' },
-      { q: 'מה קורה אם מועדון לא משלם את העמלה?', a: 'במערכת הבוגרים, תיק ההעברה (מסמכים חתומים להתאחדות) נשאר חסום ואפור כל עוד סטטוס התשלום הוא PENDING. המועדון פשוט לא יכול לקבל את המסמכים מבלי לשלם.' },
-      { q: 'האם המערכת מחליפה עורך דין?', a: 'לא. המערכת מספקת תשתית טכנולוגית ותבניות חוזים. לעניינים משפטיים מורכבים, מומלץ להתייעץ עם עורך דין המתמחה בדיני ספורט.' },
-    ],
-  },
+const CATEGORY_STYLE = [
+  { icon: Baby, color: 'text-blue-400' },
+  { icon: TrendingUp, color: 'text-emerald-400' },
+  { icon: CreditCard, color: 'text-[#D4AF37]' },
+  { icon: ShieldCheck, color: 'text-red-400' },
 ];
 
 export default function FAQ() {
   const [openCat, setOpenCat] = useState(0);
   const [openQ, setOpenQ] = useState(null);
+  const { faq: f, dir } = usePageStrings();
+  const FAQ_CATEGORIES = f.categories.map((c, i) => ({ ...c, ...CATEGORY_STYLE[i] }));
 
   return (
-    <div className="min-h-screen bg-[#0D1B2A]" dir="rtl">
+    <div className="min-h-screen bg-[#0D1B2A]" dir={dir}>
       <Navbar />
 
       {/* Hero */}
@@ -68,10 +32,10 @@ export default function FAQ() {
             className="w-16 h-16 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center mx-auto mb-6">
             <HelpCircle size={28} className="text-[#D4AF37]" />
           </motion.div>
-          <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">עזרה ותמיכה</span>
-          <h1 className="text-white text-4xl md:text-5xl font-black mt-4 mb-4">שאלות נפוצות</h1>
+          <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">{f.eyebrow}</span>
+          <h1 className="text-white text-4xl md:text-5xl font-black mt-4 mb-4">{f.title}</h1>
           <p className="text-white/50 text-sm md:text-base max-w-xl mx-auto">
-            כל מה שרציתם לדעת על מערכת הליגות וההעברות IEFA — נוער, בוגרים, תמחור, אבטחה ועוד
+            {f.intro}
           </p>
         </div>
       </section>
@@ -83,7 +47,7 @@ export default function FAQ() {
             <button
               key={i}
               onClick={() => { setOpenCat(i); setOpenQ(null); }}
-              aria-label={`קטגוריה: ${cat.title}`}
+              aria-label={`${f.categoryAria}${cat.title}`}
               className={`flex items-center gap-2 px-5 py-4 text-sm font-bold whitespace-nowrap transition-colors border-b-2 ${openCat === i ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/40 border-transparent hover:text-white/70'}`}
             >
               <cat.icon size={15} /> {cat.title}
@@ -107,7 +71,7 @@ export default function FAQ() {
                 <button
                   onClick={() => setOpenQ(openQ === i ? null : i)}
                   aria-expanded={openQ === i}
-                  className="w-full flex items-center justify-between gap-4 p-5 text-right hover:bg-white/5 transition-colors"
+                  className="w-full flex items-center justify-between gap-4 p-5 text-start hover:bg-white/5 transition-colors"
                 >
                   <span className="text-white font-bold text-sm flex-1">{item.q}</span>
                   <ChevronDown size={18} className={`text-[#D4AF37] flex-shrink-0 transition-transform ${openQ === i ? 'rotate-180' : ''}`} />
@@ -130,11 +94,11 @@ export default function FAQ() {
         </AnimatePresence>
 
         {/* Contact CTA */}
-        <div className="mt-12 bg-gradient-to-l from-[#D4AF37]/10 to-transparent border border-[#D4AF37]/20 rounded-lg p-6 text-center">
-          <h3 className="text-white font-black text-lg mb-2">לא מצאת את התשובה?</h3>
-          <p className="text-white/50 text-sm mb-4">צוות התמיכה שלנו זמין לעזור</p>
+        <div className="mt-12 bg-gradient-to-l ltr:bg-gradient-to-r from-[#D4AF37]/10 to-transparent border border-[#D4AF37]/20 rounded-lg p-6 text-center">
+          <h3 className="text-white font-black text-lg mb-2">{f.ctaTitle}</h3>
+          <p className="text-white/50 text-sm mb-4">{f.ctaText}</p>
           <a href={`${import.meta.env.BASE_URL}#contact`} className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-6 py-3 rounded-sm hover:bg-amber-400 transition-colors">
-            <Send size={15} /> צור קשר
+            <Send size={15} /> {f.ctaBtn}
           </a>
         </div>
       </div>
