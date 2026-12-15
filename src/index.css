@@ -54,9 +54,11 @@
     @apply border-border outline-ring/50;
   }
   html {
-    direction: rtl;
     overscroll-behavior: none;
   }
+  /* direction follows the html dir attribute (rtl for he/ar, ltr for en) */
+  html[dir="ltr"] { direction: ltr; }
+  html[dir="rtl"] { direction: rtl; }
   body {
     background-color: var(--surface);
     color: var(--ink);

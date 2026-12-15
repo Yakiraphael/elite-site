@@ -89,11 +89,11 @@ export default function Navbar() {
         <div className="md:hidden glass-light border-t border-black/5 px-5 py-4 space-y-1">
           {navLinks.map(link => (
             <button key={link.label} onClick={() => handleNav(link.href)}
-              className="block w-full text-right text-sm font-semibold text-slate-800 hover:text-gold py-2.5 transition-colors">
+              className="block w-full text-start text-sm font-semibold text-slate-800 hover:text-gold py-2.5 transition-colors">
               {link.label}
             </button>
           ))}
-          <a href={SYSTEM_URL} className="block w-full text-right text-sm font-bold text-navy hover:text-gold py-2.5 transition-colors">
+          <a href={SYSTEM_URL} className="block w-full text-start text-sm font-bold text-navy hover:text-gold py-2.5 transition-colors">
             {s.nav.login}
           </a>
           <div className="flex items-center justify-between pt-3">
