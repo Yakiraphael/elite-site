@@ -107,7 +107,7 @@ export default function ContactSection() {
                     <div>
                       <label className="font-body text-xs text-gold font-bold tracking-wide mb-2 block">{s.contact.formName}</label>
                       <input type="text" name="name" value={form.name} onChange={handleChange} required placeholder={s.contact.namePlaceholder}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 font-body text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-gold/60 transition-colors text-right" />
+                        className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 font-body text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-gold/60 transition-colors text-start" />
                     </div>
                     <div>
                       <label className="font-body text-xs text-gold font-bold tracking-wide mb-2 block">{s.contact.formPhone}</label>
@@ -131,7 +131,7 @@ export default function ContactSection() {
                   <div>
                     <label className="font-body text-xs text-gold font-bold tracking-wide mb-2 block">{s.contact.formMessage}</label>
                     <textarea name="message" value={form.message} onChange={handleChange} required rows={5} placeholder={s.contact.messagePlaceholder}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 font-body text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-gold/60 transition-colors resize-none text-right" />
+                      className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 font-body text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-gold/60 transition-colors resize-none text-start" />
                   </div>
                   <button type="submit" disabled={status === 'loading'}
                     className="w-full font-body font-bold text-sm bg-navy text-white py-4 rounded-sm hover:bg-navy-light transition-colors duration-200 tracking-wide flex items-center justify-center gap-2 disabled:opacity-60">
