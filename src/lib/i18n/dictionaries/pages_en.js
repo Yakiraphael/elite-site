@@ -79,7 +79,7 @@ export default {
       {
         title: 'Youth & Minors',
         questions: [
-          { q: 'Is registration free for young players?', a: 'Yes. Every youth player gets a basic profile for free — making data accessible to everyone is one of our core principles. Premium services (Elite Pro) are available as an extra option for parents who want an additional push.' },
+          { q: 'Is registration free for young players?', a: 'Yes. Every youth player gets a basic profile for free — making data accessible to everyone is one of our core principles. The Elite Boost plan (₪19/month) is available as an extra option for players who want more exposure, and it is completely free for players from low-income families.' },
           { q: 'What is the guardian requirement at registration?', a: 'Every young player must link the phone number and email of a responsible parent to their profile. This is full legal protection for minors — without a parent\'s approval via a one-time OTP code, no transfer can move forward.' },
           { q: 'Can clubs contact a young player directly?', a: 'No. Direct contact with a minor is completely blocked. Clubs can only submit an official offer through the Transfer Hub, with a mandatory PDF document. The player receives a viewing notification and the parent receives a secure message.' },
           { q: 'What is the Elite ID card?', a: 'A digital card with a unique serial number (ELITE-2026-XXXX), physical data and performance indicators (1-99), including the unique MENTAL indicator for resilience and composure. Coaches update the card in real time.' },
@@ -89,7 +89,7 @@ export default {
         title: 'Adults (18+)',
         questions: [
           { q: 'What is the difference between the youth and adult systems?', a: 'Adults over 18 get a fully independent profile with no guardian requirement. They can chat directly with scouts, sign digitally on their own and mark themselves as a "free agent" ready to sign immediately.' },
-          { q: 'What is IEFA\'s brokerage fee?', a: 'An unprecedented fee of just 2% on every adult contract signed through the Transfer Hub — instead of the 10%-15% traditional agents charge. Part of the fee is donated directly to the nonprofit to subsidize registration and medical checks for children in Israel\'s periphery.' },
+          { q: 'What is IEFA\'s brokerage fee?', a: 'A success fee of just 2% on every adult contract signed through the Transfer Hub — instead of the 10% agents take. The receiving club pays 1.5%, and the player pays 0.5% only if their salary exceeds ₪10,000/month. Youth players and low-salary players are fully exempt. 20% of every fee goes to Elite Israeli field activities and tournaments.' },
           { q: 'How does the Escrow mechanism work?', a: 'In adult transfers, the release documents for the Football Association stay locked until the club pays the IEFA fee through a secure payment link. Only after the payment is verified (PAID) does the system release the transfer file.' },
           { q: 'How does the system verify a player\'s status?', a: 'The system runs a double check with the Football Association: at registration (a clean-record check) and after the transfer closes (tracking the team-name update on the FA website). The status then updates automatically to Verified & Live.' },
         ],
@@ -97,9 +97,9 @@ export default {
       {
         title: 'Pricing & Subscriptions',
         questions: [
-          { q: 'How much does a club subscription cost?', a: 'A seats model: the FREE plan (one user, access to basic-tier players only), the PRO plan (up to 5 users, access to Elite players) at ₪1,500/month, and the ENTERPRISE plan (unlimited users, full access) at custom pricing. There is no limit on offers — a club can send as many as it likes.' },
-          { q: 'How does the paywall work?', a: 'The limit is on the number of users (Seats) and on the player\'s tier. On FREE, a club can only make offers to basic-tier players. PRO and ENTERPRISE unlock access to the Elite Israeli academy\'s top talents. A club that wants to sign the next big talent needs a paid subscription.' },
-          { q: 'What does the Elite Pro plan include?', a: 'A premium plan for players at ₪49/month. It includes a detailed printed analytics report once a quarter, access to a digital mental/nutrition advisor, and video editing services (Highlight Reels) with professional graphic overlays.' },
+          { q: 'How much does a club subscription cost?', a: 'Clubs pay a monthly subscription by the number of active players on the roster, not by the number of offers: Micro (up to 30 players) ₪149, Growth (31–100) ₪390, Elite (101–300) ₪890 and Academy (300+) ₪1,490 per month. Over 500 players — custom Enterprise pricing.' },
+          { q: 'How does a club unlock a player\'s full profile?', a: 'Every player in the database appears anonymously (data + radar). To unlock a full profile, a club uses one scouting token. Tokens come in packs: 10 for ₪90, 50 for ₪400 and 200 for ₪1,400. There is no limit on the number of offers a club can send.' },
+          { q: 'What does the Elite Boost plan include?', a: 'A plan for players at ₪19/month or ₪150/year. It includes everything in Free, plus: an external mental-coach reference (PDF for the chart), top placement in scout searches, real-time WhatsApp alerts when a scout views your profile, and a designed English CV export.' },
           { q: 'Is there a B2G model for local authorities?', a: 'Yes. IEFA sells annual dashboard licenses to municipalities and local authorities as an EdTech tool for dropout prevention and for tracking the resilience of young people in the city.' },
         ],
       },
