@@ -149,7 +149,7 @@ export default {
     siteLink: 'الموقع',
     scheduleLink: 'الجدول الزمني — إدارة المباريات',
     leagueLink: 'الدوري والقرعة',
-    heroBadge: 'غرفة التحكم — إلييت إسرائيلي',
+    heroBadge: 'غرفة التحكم — إيليت إسرائيلي',
     heroTitle: 'نظرة عامة على حالة الدوري',
     heroDesc: '{players} لاعبون مسجلون · {ifaReady} جاهزون للاتحاد · {transfers} انتقالات قيد المتابعة',
     statTotalPlayers: 'إجمالي اللاعبين',
@@ -472,7 +472,7 @@ export default {
     },
     transferScope: 'نطاق الانتقال',
     scopes: {
-      interClub: 'بين الأندية (إلييت)',
+      interClub: 'بين الأندية (إيليت)',
       intraClub: 'داخل النادي',
       external: 'عملية خارجية',
     },
