@@ -3,6 +3,12 @@ import { useState } from 'react';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
 const PHOTOS = [
+  // Kiryat Gat neighborhood league tournament, Aug 2026 (from Instagram post)
+  `${import.meta.env.BASE_URL}images/ks-tournament-1.jpg`,
+  `${import.meta.env.BASE_URL}images/ks-tournament-2.jpg`,
+  `${import.meta.env.BASE_URL}images/ks-tournament-3.jpg`,
+  `${import.meta.env.BASE_URL}images/ks-tournament-7.jpg`,
+  `${import.meta.env.BASE_URL}images/ks-tournament-8.jpg`,
   `${import.meta.env.BASE_URL}images/39caff1b2_WhatsAppImage2026-05-27at1520561.jpg`,
   `${import.meta.env.BASE_URL}images/d2e3afbc0_WhatsAppImage2026-05-27at1520562.jpg`,
   `${import.meta.env.BASE_URL}images/d6b81bde6_WhatsAppImage2026-05-27at1520563.jpg`,
@@ -54,7 +60,7 @@ export default function BubblesGallery() {
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
               whileHover={{ scale: 1.05 }} className="aspect-square rounded-lg overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-shadow"
               onClick={() => setSelected(url)}>
-              <img src={url} alt={s.gallery.gridAlt} className="w-full h-full object-cover blur-sm" style={{ filter: 'blur(8px)' }} />
+              <img src={url} alt={s.gallery.gridAlt} loading="lazy" decoding="async" className="w-full h-full object-cover blur-sm" style={{ filter: 'blur(8px)' }} />
             </motion.div>
           ))}
         </div>
