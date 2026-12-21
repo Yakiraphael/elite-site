@@ -106,7 +106,7 @@ export default {
       {
         title: 'Security & Privacy',
         questions: [
-          { q: 'How is players\' data protected?', a: 'The system is fully encrypted. Minors\' data has additional layers of protection — no one can access young players\' contact details, and all communication goes through the system only. Digital signatures are verified with a one-time OTP code.' },
+          { q: 'How is players\' data protected?', a: 'Access to data is limited by role and club, and connections are encrypted. Minors\' data gets extra protection: their contact details are not shown to scouts, and sensitive documents open only through a temporary link.' },
           { q: 'What happens if a club doesn\'t pay the fee?', a: 'In the adult system, the transfer file (signed documents for the Football Association) stays locked and greyed out as long as the payment status is PENDING. The club simply cannot receive the documents without paying.' },
           { q: 'Does the system replace a lawyer?', a: 'No. The system provides technology infrastructure and contract templates. For complex legal matters, we recommend consulting a lawyer who specializes in sports law.' },
         ],

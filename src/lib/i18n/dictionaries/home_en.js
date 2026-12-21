@@ -159,7 +159,7 @@ export default {
     ySteps: [
       { title: 'Club Submits Offer', desc: 'A joining offer + official contract PDF sent through the system.' },
       { title: 'Elite Management Review', desc: '"Elite Israeli" management reviews and approves the offer\'s validity.' },
-      { title: 'Guardian OTP Approval', desc: 'The player receives a viewing notification. The parent receives a secure SMS/email with a one-time verification code.' },
+      { title: 'Guardian OTP Approval', desc: 'The player receives a viewing notification. The parent receives a secure email with a one-time verification code.' },
       { title: 'Digital Signature + File Generation', desc: 'The parent signs digitally. The system generates a unified file, sends copies and changes status to "Transferred".' },
     ],
     aSteps: [
@@ -176,7 +176,7 @@ export default {
     protectionYTitle: 'Full Protection of Minors', protectionATitle: 'Full Financial Security',
     protectionYDesc: 'The offer does not go directly to the teen. Direct contact with a minor is completely blocked. All communication goes through "Elite Israeli" management and guardian OTP approval.',
     protectionADesc: 'The transfer file remains locked until commission payment is verified. Double verification with the Football Association (IFA) — at registration and after the transfer closes.',
-    protectionNote: 'The system complies with strict privacy standards and advanced information security standards, including data encryption, storage on SOC 2 and ISO 27001 certified servers, and role-based access controls.',
+    protectionNote: 'The system was built with a focus on information security and children\'s privacy: encrypted connections, role- and club-based access permissions, and extra protection for minors\' data. Our next goal is ISO/IEC 27001 certification.',
     waitlistBtn: 'Join the Waitlist',
   },
   roi: {
