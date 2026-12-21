@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
 const LOGO = `${import.meta.env.BASE_URL}images/d4c51af10_OfficialLogo-noBG.png`;
@@ -26,8 +27,8 @@ export default function Footer() {
             <p className="text-[10px] text-brand/70 mt-1 tracking-[0.3em] uppercase">{s.footer.motto}</p>
           </div>
           <div className="flex gap-5">
-            {s.footer.links.map(link => (
-              <button key={link} className="text-xs text-ink-faint hover:text-brand transition-colors">{link}</button>
+            {s.footer.links.map((link, i) => (
+              <Link key={link} to={['/privacy', '/terms', '/#contact'][i] || '/'} className="text-xs text-ink-faint hover:text-brand transition-colors">{link}</Link>
             ))}
           </div>
           <div className="flex items-start gap-3">

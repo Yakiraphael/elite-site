@@ -124,6 +124,7 @@ export default {
     defaultName: 'Player',
   },
   preReg: {
+    privacyNote: "The details you send (name, phone and email) reach Elite Israeli's mailbox through the FormSubmit service and are used only to get back to you.",
     title: 'Pre-register for the Transfer System',
     close: 'Close',
     successText: 'Thanks for signing up! We\'ll let you know as soon as the system launches, maybe even before :)',
@@ -136,6 +137,26 @@ export default {
     club: 'Club Name (if relevant)', clubPlaceholder: 'Optional',
     submit: 'Pre-register',
     roles: ['Player', 'Coach', 'Parent', 'Scout / Club', 'Technical Director', 'Other'],
+  },
+  legal: {
+    interim: 'Interim version',
+    back: 'Back to home',
+    privacyTitle: 'Privacy Policy',
+    privacy: [
+      'The full policy is being prepared and will be published on this page.',
+      'Who we are: Elite Israeli Ltd. (public benefit company), registration no. 517165627.',
+      'What this site collects: in the contact and pre-registration forms you give your name, phone, email and the details of your request. The site itself uses no analytics or advertising tools.',
+      'Why: only to get back to you and handle your request. We do not sell your details or pass them on to others.',
+      'How it is sent: the forms are sent to the organisation\'s mailbox through the FormSubmit service, which operates in the United States. The accessibility widget on this site loads from negishot.co.il.',
+      'The league and transfer system runs separately; its privacy policy will be published with the full policy.',
+      'Your rights: you can ask to see, correct or delete your data by email:',
+    ],
+    termsTitle: 'Terms of Use',
+    terms: [
+      'The full terms of use are being prepared and will be published on this page.',
+      'The content of this site gives general information about Elite Israeli Ltd. (public benefit company) and its activities.',
+      'For questions about the site or these terms, email:',
+    ],
   },
   social: {
     facebook: 'Facebook', linkedin: 'LinkedIn', instagram: 'Instagram', whatsapp: 'WhatsApp', mail: 'Email',

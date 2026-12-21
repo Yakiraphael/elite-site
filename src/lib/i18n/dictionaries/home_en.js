@@ -218,6 +218,7 @@ export default {
     ],
   },
   contact: {
+    privacyNote: "The details you send (name, phone and email) reach Elite Israeli's mailbox through the FormSubmit service and are used only to get back to you.",
     badge: 'Strategic Partnership', title1: 'Get in', title2: 'Touch',
     intro: 'Local authorities, education systems, philanthropic entities and social investors, clubs, players and parents — contact us about anything.',
     secureNote: 'Every inquiry is handled securely and kept completely confidential',

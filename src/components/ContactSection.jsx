@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { sendForm } from '@/lib/sendForm';
+import { Link } from 'react-router-dom';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
 import { CONTACT_EMAIL as RECIPIENT } from '@/config';
@@ -137,6 +138,9 @@ export default function ContactSection() {
                     className="w-full font-body font-bold text-sm bg-navy text-white py-4 rounded-sm hover:bg-navy-light transition-colors duration-200 tracking-wide flex items-center justify-center gap-2 disabled:opacity-60">
                     {status === 'loading' ? <><Loader2 size={15} className="animate-spin" />{s.contact.sending}</> : <><Send size={15} />{s.contact.submit}</>}
                   </button>
+                  <p className="text-[11px] text-slate-500 leading-relaxed">
+                    {s.contact.privacyNote} <Link to="/privacy" className="underline">{s.footer.links[0]}</Link>
+                  </p>
                 </form>
               )}
             </div>

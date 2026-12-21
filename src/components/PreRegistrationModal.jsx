@@ -8,7 +8,7 @@ import { usePageStrings } from '@/lib/i18n/homeStrings';
 const ROLE_VALUES = ['שחקן', 'מאמן', 'הורה', 'סקאוטר / מועדון', 'מנהל מקצועי', 'אחר'];
 
 export default function PreRegistrationModal({ onClose, initialRole = '' }) {
-  const { preReg: t, dir } = usePageStrings();
+  const { preReg: t, legal, dir } = usePageStrings();
   const [form, setForm] = useState({ full_name: '', email: '', phone: '', role_interest: initialRole, club_name: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -89,6 +89,9 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
             >
               {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} {t.submit}
             </button>
+            <p className="text-[11px] text-white/40 leading-relaxed">
+              {t.privacyNote} <a href={`${import.meta.env.BASE_URL}privacy`} className="underline">{legal.privacyTitle}</a>
+            </p>
           </div>
         )}
       </motion.div>
