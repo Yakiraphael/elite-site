@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { X, Send, Loader2, CheckCircle2 } from 'lucide-react';
 import { sendForm } from '@/lib/sendForm';
 import { usePageStrings } from '@/lib/i18n/homeStrings';
+import { SYSTEM_OPEN } from '@/config';
 
 // הערכים נשלחים לצוות בעברית; התוויות מוצגות בשפת האתר
 const ROLE_VALUES = ['שחקן', 'מאמן', 'הורה', 'סקאוטר / מועדון', 'מנהל מקצועי', 'אחר'];
@@ -46,7 +47,7 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
         {sent ? (
           <div className="text-center py-6">
             <CheckCircle2 size={36} className="mx-auto mb-4 text-green-400" />
-            <p className="text-white text-sm font-bold">{t.successText}</p>
+            <p className="text-white text-sm font-bold">{SYSTEM_OPEN ? t.successText : t.successTextClosed}</p>
             <button onClick={onClose} className="mt-6 text-sm font-bold text-[#D4AF37]">{t.successClose}</button>
           </div>
         ) : (

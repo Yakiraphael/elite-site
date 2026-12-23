@@ -106,6 +106,7 @@ export default {
       { subtitle: 'Youth-Only U10-U21', title: 'Youth-Only Architecture', desc: 'The system is restricted to youth age groups U10 through U21 only — adult players are strictly prohibited, including a dedicated youth transfer system with guardian OTP protection.' },
       { subtitle: 'Secure Public Site', title: 'Only Verified Data Goes Public', desc: 'The public website shows only verified league results and standings. Internal metrics and players\' personal data stay inside the closed system and are never exposed to the public.' },
     ],
+    joinClosed: { badge: 'Early Registration', subtitle: 'The system is in development and launching soon. Choose your role and leave your details for early access.', ctas: ['Early Registration for Players', 'Early Registration for Clubs', 'Early Registration for Parents'] },
     joinBadge: 'Join Today', joinTitle: 'Choose Your Path', joinSubtitle: '3 user types, a dedicated interface for each',
     userTypes: [
       { title: 'Player / Youth', desc: 'Elite ID card, performance profile, career tracking, requests', cta: 'Player Registration' },

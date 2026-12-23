@@ -4,6 +4,7 @@ import { Brain, Database, ShieldCheck, TrendingDown, Target, Baby, Building2, Us
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 import SecurityBadge from './SecurityBadge';
 import PreRegistrationModal from './PreRegistrationModal';
+import { SYSTEM_OPEN } from '@/config';
 
 const ADV_ICONS = [Brain, Database, ShieldCheck, TrendingDown];
 const USER_ICONS = [Baby, Building2, Users];
@@ -67,9 +68,9 @@ export default function IEFAPlatformSection() {
 
         <div className="mb-14">
           <div className="text-center mb-8">
-            <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">{s.iefa.joinBadge}</span>
+            <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">{SYSTEM_OPEN ? s.iefa.joinBadge : s.iefa.joinClosed.badge}</span>
             <h3 className="text-white text-2xl md:text-3xl font-black mt-3 mb-2">{s.iefa.joinTitle}</h3>
-            <p className="text-white/50 text-sm">{s.iefa.joinSubtitle}</p>
+            <p className="text-white/50 text-sm">{SYSTEM_OPEN ? s.iefa.joinSubtitle : s.iefa.joinClosed.subtitle}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {s.iefa.userTypes.map((ut, i) => {
@@ -78,7 +79,7 @@ export default function IEFAPlatformSection() {
               return (
                 <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                   className={`relative bg-[#1B263B] border rounded-xl p-6 transition-all group ${uc.color} ${uc.featured ? 'shadow-xl shadow-[#D4AF37]/10' : ''}`}>
-                  {uc.featured && <span className="absolute -top-3 right-6 bg-[#D4AF37] text-[#0D1B2A] text-[10px] font-black px-3 py-1 rounded-full">{s.iefa.popular}</span>}
+                  {uc.featured && SYSTEM_OPEN && <span className="absolute -top-3 right-6 bg-[#D4AF37] text-[#0D1B2A] text-[10px] font-black px-3 py-1 rounded-full">{s.iefa.popular}</span>}
                   <div className={`w-12 h-12 rounded-xl ${uc.bg} border border-white/10 flex items-center justify-center mb-4`}>
                     <Icon size={22} className={uc.iconColor} />
                   </div>
@@ -86,7 +87,7 @@ export default function IEFAPlatformSection() {
                   <p className="text-white/50 text-xs leading-relaxed mb-5">{ut.desc}</p>
                   <button onClick={() => setPreRegRole(PREREG_ROLES[i] || '')}
                     className={`w-full text-center font-black text-sm py-3 rounded-sm transition-colors ${uc.featured ? 'bg-[#D4AF37] text-[#0D1B2A] hover:bg-amber-400' : 'border border-white/20 text-white hover:bg-white/5'}`}>
-                    {ut.cta} →
+                    {SYSTEM_OPEN ? ut.cta : s.iefa.joinClosed.ctas[i]} →
                   </button>
                 </motion.div>
               );

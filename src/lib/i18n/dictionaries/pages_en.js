@@ -127,6 +127,7 @@ export default {
     privacyNote: "The details you send (name, phone and email) reach Elite Israeli's mailbox through the FormSubmit service and are used only to get back to you.",
     title: 'Pre-register for the Transfer System',
     close: 'Close',
+    successTextClosed: 'Thanks! We got your details and will let you know first when the system opens.',
     successText: 'Thanks for signing up! We\'ll let you know as soon as the system launches, maybe even before :)',
     successClose: 'Close',
     intro: 'The transfer system is in advanced development and launching soon. Leave your details to be the first to know and get early access.',

@@ -6,9 +6,15 @@ import { motion } from 'framer-motion';
 import { Check, Building2, Star, Baby, Crown, ArrowLeft, Sparkles, Users, Lock, Unlock, Landmark, TrendingDown, Coins, Zap } from 'lucide-react';
 import { SYSTEM_URL, SYSTEM_OPEN } from '@/config';
 
-// Until the system opens, the pricing buttons lead to the contact form on the home page.
-const systemLink = (path) => (SYSTEM_OPEN ? `${SYSTEM_URL}${path}` : '/#contact');
 import { usePageStrings } from '@/lib/i18n/homeStrings';
+import PreRegistrationModal from '../components/PreRegistrationModal';
+
+// Until the system opens, the pricing buttons open the early-registration form
+// (the same one as on the home page), with the matching role already picked.
+function SystemCta({ path, role, onPreReg, className, children }) {
+  if (SYSTEM_OPEN) return <a href={`${SYSTEM_URL}${path}`} className={className}>{children}</a>;
+  return <button type="button" onClick={() => onPreReg(role)} className={className}>{children}</button>;
+}
 
 const CLUB_TIERS = [
   { name: 'Micro', price: '149 ₪', color: 'border-white/15' },
@@ -34,6 +40,7 @@ const REVENUE_STYLE = [
 
 export default function Pricing() {
   const [tab, setTab] = useState('player');
+  const [preRegRole, setPreRegRole] = useState(null);
   const { pricing: p, dir } = usePageStrings();
 
   return (
@@ -90,9 +97,9 @@ export default function Pricing() {
                   {p.free.features.map(f => <li key={f} className="flex items-start gap-2 text-sm"><Check size={14} className="text-[#D4AF37] flex-shrink-0 mt-0.5" /><span className="text-white/70">{f}</span></li>)}
                 </ul>
                 <div className="text-[10px] text-white/30 mb-4">{p.free.note}</div>
-                <a href={systemLink('/player-profile')} className="block text-center border border-white/20 text-white font-black text-sm py-3 rounded-sm hover:bg-white/5">
+                <SystemCta path="/player-profile" role="שחקן" onPreReg={setPreRegRole} className="block w-full text-center border border-white/20 text-white font-black text-sm py-3 rounded-sm hover:bg-white/5">
                   {p.free.cta}
-                </a>
+                </SystemCta>
               </div>
 
               {/* Boost */}
@@ -110,9 +117,9 @@ export default function Pricing() {
                 <ul className="space-y-2.5 mb-6">
                   {p.boost.features.map(f => <li key={f} className="flex items-start gap-2 text-sm"><Check size={14} className="text-[#D4AF37] flex-shrink-0 mt-0.5" /><span className="text-white/70">{f}</span></li>)}
                 </ul>
-                <a href={systemLink('/transfer-portal')} className="block text-center bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm hover:bg-amber-400 transition-colors">
+                <SystemCta path="/transfer-portal" role="שחקן" onPreReg={setPreRegRole} className="block w-full text-center bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm hover:bg-amber-400 transition-colors">
                   {p.boost.cta}
-                </a>
+                </SystemCta>
               </div>
             </div>
           </motion.div>
@@ -196,14 +203,15 @@ export default function Pricing() {
         )}
 
         <div className="mt-12 text-center">
-          <a href={systemLink('/transfer-portal')} className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-8 py-4 rounded-sm hover:bg-amber-400 transition-colors">
+          <SystemCta path="/transfer-portal" role={tab === 'clubs' ? 'סקאוטר / מועדון' : tab === 'player' ? 'שחקן' : ''} onPreReg={setPreRegRole} className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-8 py-4 rounded-sm hover:bg-amber-400 transition-colors">
             {p.startNow} <ArrowLeft size={16} className="ltr:rotate-180" />
-          </a>
+          </SystemCta>
         </div>
       </div>
 
       <Footer />
       <SocialFloat />
+      {preRegRole !== null && <PreRegistrationModal initialRole={preRegRole} onClose={() => setPreRegRole(null)} />}
     </div>
   );
 }
