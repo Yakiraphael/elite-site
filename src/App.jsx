@@ -26,6 +26,7 @@ export default function App() {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
+          <Route path="/cookies" element={<Legal kind="cookies" />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </Router>

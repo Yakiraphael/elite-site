@@ -253,7 +253,7 @@ export default {
     guidestar: 'View the organization\'s documents and official certifications on GuideStar',
     copyright: '© 2025 Elite Israeli (PBC) · All Rights Reserved',
     motto: 'Change · Belief · Will',
-    links: ['Privacy Policy', 'Terms of Use', 'Contact Us'],
+    links: ['Privacy Policy', 'Terms of Use', 'Cookie Use', 'Contact Us'],
     phoneLabel: 'Phone',
   },
 };

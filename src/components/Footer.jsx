@@ -26,9 +26,9 @@ export default function Footer() {
             <p className="text-xs text-ink-faint">{s.footer.copyright}</p>
             <p className="text-[10px] text-brand/70 mt-1 tracking-[0.3em] uppercase">{s.footer.motto}</p>
           </div>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {s.footer.links.map((link, i) => (
-              <Link key={link} to={['/privacy', '/terms', '/#contact'][i] || '/'} className="text-xs text-ink-faint hover:text-brand transition-colors">{link}</Link>
+              <Link key={link} to={['/privacy', '/terms', '/cookies', '/#contact'][i] || '/'} className="text-xs text-ink-faint hover:text-brand transition-colors">{link}</Link>
             ))}
           </div>
           <div className="flex items-start gap-3">
