@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Building2, Users, MapPin, Brain, Wallet, Award, ChevronLeft, MessageCircle } from 'lucide-react';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
-const CONTACT_URL = '/#contact';
+const WHATSAPP_URL = 'https://wa.me/[removed]';
 const ICONS = [Trophy, Building2, Users];
 const COLORS = ['#D4AF37', '#3B82F6', '#10B981'];
 
@@ -75,7 +75,7 @@ export default function ProgramsSection() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mt-14">
           <p className="font-body text-sm text-white/50 mb-5">{s.programs.ctaText}</p>
-          <a href={CONTACT_URL}
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-body font-bold text-sm bg-gold text-white px-8 py-3.5 rounded-sm hover:bg-gold-light transition-colors">
             <MessageCircle size={18} /> {s.programs.ctaBtn}
           </a>
