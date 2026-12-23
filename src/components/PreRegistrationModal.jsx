@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { X, Send, Loader2, CheckCircle2 } from 'lucide-react';
-import { sendForm } from '@/lib/sendForm';
+import { sendFormWithQuickAck } from '@/lib/sendForm';
 import { usePageStrings } from '@/lib/i18n/homeStrings';
 import { SYSTEM_OPEN, PUBLIC_EMAIL } from '@/config';
 import Honeypot from './Honeypot';
@@ -25,11 +25,11 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
     setSubmitting(true);
     setFailed(false);
     try {
-      await sendForm(`רישום מקדים — ${form.full_name}`, {
+      await sendFormWithQuickAck(`רישום מקדים — ${form.full_name}`, {
         'שם מלא': form.full_name, 'מייל': form.email, 'טלפון': form.phone,
         'תחום עניין': form.role_interest, 'מועדון': form.club_name, 'הודעה': form.message,
         _replyto: form.email,
-      }, { honeypot, openedAt });
+      }, { honeypot, openedAt }, { onLateError: () => { setSent(false); setFailed(true); } });
       setSent(true);
     } catch (e) {
       console.error(e);

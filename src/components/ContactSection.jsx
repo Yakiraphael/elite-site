@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MapPin, Send, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
-import { sendForm } from '@/lib/sendForm';
+import { sendFormWithQuickAck } from '@/lib/sendForm';
 import { Link } from 'react-router-dom';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
@@ -23,11 +23,11 @@ export default function ContactSection() {
     const f = s.contact.emailFields;
     const subject = `${s.contact.emailSubject} — ${form.name}`;
     try {
-      await sendForm(subject, {
+      await sendFormWithQuickAck(subject, {
         [f.name]: form.name, [f.phone]: form.phone, [f.email]: form.email,
         [f.role]: form.role || f.notSpecified, [f.message]: form.message,
         _replyto: form.email,
-      }, { honeypot, openedAt });
+      }, { honeypot, openedAt }, { onLateError: () => setStatus('error') });
       setStatus('success');
     } catch (err) {
       console.error(err);

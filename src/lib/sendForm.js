@@ -11,6 +11,7 @@ export async function sendForm(subject, fields, { honeypot = '', openedAt = 0 } 
   if (honeypot || Date.now() - openedAt < MIN_FILL_MS) throw new Error('Form blocked as spam');
   const res = await fetch(FORM_ENDPOINT, {
     method: 'POST',
+    keepalive: true,
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ _subject: subject, _template: 'table', _captcha: 'false', ...fields }),
   });
@@ -19,4 +20,22 @@ export async function sendForm(subject, fields, { honeypot = '', openedAt = 0 } 
   const result = await res.json();
   if (String(result.success) !== 'true') throw new Error(`Form send rejected: ${result.message}`);
   return result;
+}
+
+// FormSubmit can take a minute to answer. Visitors see the thank-you message after
+// ackMs unless the send has already failed; the send goes on in the background, and
+// if it fails after that, onLateError lets the form show the error after all.
+export function sendFormWithQuickAck(subject, fields, options, { ackMs = 2500, onLateError } = {}) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => { if (!settled) { settled = true; resolve(); } }, ackMs);
+    sendForm(subject, fields, options)
+      .then(() => { clearTimeout(timer); if (!settled) { settled = true; resolve(); } })
+      .catch((err) => {
+        clearTimeout(timer);
+        if (!settled) { settled = true; reject(err); return; }
+        console.error(err);
+        if (onLateError) onLateError(err);
+      });
+  });
 }
