@@ -1,8 +1,8 @@
-import { PUBLIC_EMAIL } from '@/config';
 import { useState } from 'react';
 import { Mail, MessageCircle, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePageStrings } from '@/lib/i18n/homeStrings';
+import { PUBLIC_EMAIL, WHATSAPP_URL } from '@/config';
 
 const FacebookIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
@@ -32,7 +32,7 @@ const SOCIALS = [
   { icon: FacebookIcon, href: 'https://www.facebook.com/elite.cic/', key: 'facebook', color: 'hover:bg-blue-600' },
   { icon: LinkedInIcon, href: 'https://www.linkedin.com/company/elite-cic', key: 'linkedin', color: 'hover:bg-blue-700' },
   { icon: InstagramIcon, href: 'https://www.instagram.com/elite.israeli.cic/', key: 'instagram', color: 'hover:bg-pink-600' },
-  { icon: WhatsAppIcon, href: 'https://wa.me/[removed]', key: 'whatsapp', color: 'hover:bg-green-600' },
+  { icon: WhatsAppIcon, href: WHATSAPP_URL, key: 'whatsapp', color: 'hover:bg-green-600' },
   { icon: Mail, href: `mailto:${PUBLIC_EMAIL}`, key: 'mail', color: 'hover:bg-gold' },
 ];
 

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Building2, Users, MapPin, Brain, Wallet, Award, ChevronLeft, MessageCircle } from 'lucide-react';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
-const WHATSAPP_URL = 'https://wa.me/[removed]';
+import { WHATSAPP_URL } from '@/config';
 const ICONS = [Trophy, Building2, Users];
 const COLORS = ['#D4AF37', '#3B82F6', '#10B981'];
 

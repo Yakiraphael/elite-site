@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { sendForm } from '@/lib/sendForm';
 import { Link } from 'react-router-dom';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
@@ -63,7 +63,6 @@ export default function ContactSection() {
               <div className="space-y-4">
                 {[
                   { icon: Mail, label: s.contact.email, value: PUBLIC_EMAIL, href: `mailto:${PUBLIC_EMAIL}` },
-                  { icon: Phone, label: s.contact.phone, value: '[removed]', href: 'tel:[removed]' },
                   { icon: MapPin, label: s.contact.area, value: s.contact.areaValue },
                 ].map(item => (
                   <div key={item.label} className="flex items-start gap-3">
