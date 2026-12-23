@@ -1,4 +1,8 @@
 // Where the management system (Base44) lives. Change here if the address changes.
+// While false, the site shows no way into the system: the login buttons are hidden and
+// the pricing buttons lead to the contact form. Set to true when the system opens.
+export const SYSTEM_OPEN = false;
+
 export const SYSTEM_URL = import.meta.env.VITE_SYSTEM_URL || 'https://elite-israel.base44.app';
 export const CONTACT_EMAIL = 'info@elite-cic.com';
 

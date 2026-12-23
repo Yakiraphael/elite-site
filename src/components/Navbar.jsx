@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 import LanguageSwitcher from './LanguageSwitcher';
-import { SYSTEM_URL } from '@/config';
+import { SYSTEM_URL, SYSTEM_OPEN } from '@/config';
 
 const LOGO = `${import.meta.env.BASE_URL}images/d4c51af10_OfficialLogo-noBG.png`;
 
@@ -66,11 +66,11 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2.5">
           <LanguageSwitcher />
-          <a href={SYSTEM_URL}
+          {SYSTEM_OPEN && <a href={SYSTEM_URL}
             className={`hidden md:inline-flex items-center text-[13px] font-bold px-4 h-9 rounded-full border transition-all duration-200 ring-focus
               ${onDark ? 'border-white/30 text-white hover:bg-white/10' : 'border-navy/30 text-navy hover:bg-navy/5'}`}>
             {s.nav.login}
-          </a>
+          </a>}
           <button onClick={() => handleNav('#contact')}
             className={`hidden md:inline-flex items-center text-[13px] font-bold px-4 h-9 rounded-full transition-all duration-200 ring-focus
               ${onDark ? 'bg-gold text-white hover:bg-gold-light shadow-lg shadow-gold/25' : 'bg-navy text-white hover:bg-navy-light'}`}>
@@ -93,9 +93,9 @@ export default function Navbar() {
               {link.label}
             </button>
           ))}
-          <a href={SYSTEM_URL} className="block w-full text-start text-sm font-bold text-navy hover:text-gold py-2.5 transition-colors">
+          {SYSTEM_OPEN && <a href={SYSTEM_URL} className="block w-full text-start text-sm font-bold text-navy hover:text-gold py-2.5 transition-colors">
             {s.nav.login}
-          </a>
+          </a>}
           <div className="flex items-center justify-between pt-3">
             <LanguageSwitcher />
             <button onClick={() => handleNav('#contact')}

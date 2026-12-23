@@ -4,7 +4,10 @@ import Footer from '../components/Footer';
 import SocialFloat from '../components/SocialFloat';
 import { motion } from 'framer-motion';
 import { Check, Building2, Star, Baby, Crown, ArrowLeft, Sparkles, Users, Lock, Unlock, Landmark, TrendingDown, Coins, Zap } from 'lucide-react';
-import { SYSTEM_URL } from '@/config';
+import { SYSTEM_URL, SYSTEM_OPEN } from '@/config';
+
+// Until the system opens, the pricing buttons lead to the contact form on the home page.
+const systemLink = (path) => (SYSTEM_OPEN ? `${SYSTEM_URL}${path}` : '/#contact');
 import { usePageStrings } from '@/lib/i18n/homeStrings';
 
 const CLUB_TIERS = [
@@ -87,7 +90,7 @@ export default function Pricing() {
                   {p.free.features.map(f => <li key={f} className="flex items-start gap-2 text-sm"><Check size={14} className="text-[#D4AF37] flex-shrink-0 mt-0.5" /><span className="text-white/70">{f}</span></li>)}
                 </ul>
                 <div className="text-[10px] text-white/30 mb-4">{p.free.note}</div>
-                <a href={`${SYSTEM_URL}/player-profile`} className="block text-center border border-white/20 text-white font-black text-sm py-3 rounded-sm hover:bg-white/5">
+                <a href={systemLink('/player-profile')} className="block text-center border border-white/20 text-white font-black text-sm py-3 rounded-sm hover:bg-white/5">
                   {p.free.cta}
                 </a>
               </div>
@@ -107,7 +110,7 @@ export default function Pricing() {
                 <ul className="space-y-2.5 mb-6">
                   {p.boost.features.map(f => <li key={f} className="flex items-start gap-2 text-sm"><Check size={14} className="text-[#D4AF37] flex-shrink-0 mt-0.5" /><span className="text-white/70">{f}</span></li>)}
                 </ul>
-                <a href={`${SYSTEM_URL}/transfer-portal`} className="block text-center bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm hover:bg-amber-400 transition-colors">
+                <a href={systemLink('/transfer-portal')} className="block text-center bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm hover:bg-amber-400 transition-colors">
                   {p.boost.cta}
                 </a>
               </div>
@@ -193,7 +196,7 @@ export default function Pricing() {
         )}
 
         <div className="mt-12 text-center">
-          <a href={`${SYSTEM_URL}/transfer-portal`} className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-8 py-4 rounded-sm hover:bg-amber-400 transition-colors">
+          <a href={systemLink('/transfer-portal')} className="inline-flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-8 py-4 rounded-sm hover:bg-amber-400 transition-colors">
             {p.startNow} <ArrowLeft size={16} className="ltr:rotate-180" />
           </a>
         </div>
