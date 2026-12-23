@@ -88,7 +88,7 @@ export default {
       'Life skills, financial management and entrepreneurship as an integral part of the process',
     ],
     ctaText: 'Want to hear more or lead one of the programs in your area?',
-    ctaBtn: 'Talk to us on WhatsApp',
+    ctaBtn: 'Contact Us',
   },
   gallery: {
     badge: 'Our Field Activities',
