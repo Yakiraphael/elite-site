@@ -5,12 +5,15 @@ import { sendForm } from '@/lib/sendForm';
 import { Link } from 'react-router-dom';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
-import { PUBLIC_EMAIL as RECIPIENT } from '@/config';
+import { PUBLIC_EMAIL } from '@/config';
+import Honeypot from './Honeypot';
 
 export default function ContactSection() {
   const s = useHomeStrings();
   const [form, setForm] = useState({ name: '', phone: '', email: '', role: '', message: '' });
   const [status, setStatus] = useState('idle');
+  const [honeypot, setHoneypot] = useState('');
+  const [openedAt] = useState(() => Date.now());
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
@@ -19,18 +22,17 @@ export default function ContactSection() {
     setStatus('loading');
     const f = s.contact.emailFields;
     const subject = `${s.contact.emailSubject} — ${form.name}`;
-    const body = `${s.contact.emailBody}\n\n${f.name}: ${form.name}\n${f.phone}: ${form.phone}\n${f.email}: ${form.email}\n${f.role}: ${form.role || f.notSpecified}\n\n${f.message}:\n${form.message}`.trim();
     try {
       await sendForm(subject, {
         [f.name]: form.name, [f.phone]: form.phone, [f.email]: form.email,
         [f.role]: form.role || f.notSpecified, [f.message]: form.message,
         _replyto: form.email,
-      });
-    } catch {
-      // Sending failed: open the visitor's mail app instead
-      window.location.href = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }, { honeypot, openedAt });
+      setStatus('success');
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
     }
-    setStatus('success');
   };
 
   return (
@@ -60,7 +62,7 @@ export default function ContactSection() {
               <h3 className="font-display text-lg font-black text-navy mb-5">{s.contact.infoTitle}</h3>
               <div className="space-y-4">
                 {[
-                  { icon: Mail, label: s.contact.email, value: RECIPIENT, href: `mailto:${RECIPIENT}` },
+                  { icon: Mail, label: s.contact.email, value: PUBLIC_EMAIL, href: `mailto:${PUBLIC_EMAIL}` },
                   { icon: MapPin, label: s.contact.area, value: s.contact.areaValue },
                 ].map(item => (
                   <div key={item.label} className="flex items-start gap-3">
@@ -103,6 +105,7 @@ export default function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <Honeypot value={honeypot} onChange={setHoneypot} />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="font-body text-xs text-gold font-bold tracking-wide mb-2 block">{s.contact.formName}</label>
@@ -133,6 +136,11 @@ export default function ContactSection() {
                     <textarea name="message" value={form.message} onChange={handleChange} required rows={5} placeholder={s.contact.messagePlaceholder}
                       className="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 font-body text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-gold/60 transition-colors resize-none text-start" />
                   </div>
+                  {status === 'error' && (
+                    <p role="alert" className="text-sm text-red-700 leading-relaxed">
+                      {s.contact.sendError} <a href={`mailto:${PUBLIC_EMAIL}`} dir="ltr" className="underline">{PUBLIC_EMAIL}</a>
+                    </p>
+                  )}
                   <button type="submit" disabled={status === 'loading'}
                     className="w-full font-body font-bold text-sm bg-navy text-white py-4 rounded-sm hover:bg-navy-light transition-colors duration-200 tracking-wide flex items-center justify-center gap-2 disabled:opacity-60">
                     {status === 'loading' ? <><Loader2 size={15} className="animate-spin" />{s.contact.sending}</> : <><Send size={15} />{s.contact.submit}</>}

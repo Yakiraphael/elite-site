@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { X, Send, Loader2, CheckCircle2 } from 'lucide-react';
 import { sendForm } from '@/lib/sendForm';
 import { usePageStrings } from '@/lib/i18n/homeStrings';
-import { SYSTEM_OPEN } from '@/config';
+import { SYSTEM_OPEN, PUBLIC_EMAIL } from '@/config';
+import Honeypot from './Honeypot';
 
 // הערכים נשלחים לצוות בעברית; התוויות מוצגות בשפת האתר
 const ROLE_VALUES = ['שחקן', 'מאמן', 'הורה', 'סקאוטר / מועדון', 'מנהל מקצועי', 'אחר'];
@@ -13,21 +14,26 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
   const [form, setForm] = useState({ full_name: '', email: '', phone: '', role_interest: initialRole, club_name: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [openedAt] = useState(() => Date.now());
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleSubmit = async () => {
     if (!form.full_name || !form.email || !form.role_interest) return;
     setSubmitting(true);
+    setFailed(false);
     try {
       await sendForm(`רישום מקדים — ${form.full_name}`, {
         'שם מלא': form.full_name, 'מייל': form.email, 'טלפון': form.phone,
         'תחום עניין': form.role_interest, 'מועדון': form.club_name, 'הודעה': form.message,
         _replyto: form.email,
-      });
+      }, { honeypot, openedAt });
       setSent(true);
     } catch (e) {
       console.error(e);
+      setFailed(true);
     }
     setSubmitting(false);
   };
@@ -55,6 +61,7 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
             <p className="text-white/50 text-xs leading-relaxed mb-2">
               {t.intro}
             </p>
+            <Honeypot value={honeypot} onChange={setHoneypot} />
             <div>
               <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{t.name}</label>
               <input name="full_name" value={form.full_name} onChange={handleChange} placeholder={t.namePlaceholder}
@@ -83,6 +90,11 @@ export default function PreRegistrationModal({ onClose, initialRole = '' }) {
               <input name="club_name" value={form.club_name} onChange={handleChange} placeholder={t.clubPlaceholder}
                 className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
             </div>
+            {failed && (
+              <p role="alert" className="text-xs text-red-300 leading-relaxed">
+                {t.sendError} <a href={`mailto:${PUBLIC_EMAIL}`} dir="ltr" className="underline">{PUBLIC_EMAIL}</a>
+              </p>
+            )}
             <button
               onClick={handleSubmit}
               disabled={!form.full_name || !form.email || !form.role_interest || submitting}

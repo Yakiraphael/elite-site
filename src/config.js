@@ -4,10 +4,12 @@
 export const SYSTEM_OPEN = false;
 
 export const SYSTEM_URL = import.meta.env.VITE_SYSTEM_URL || 'https://elite-israel.base44.app';
-// Internal only: FormSubmit delivers form submissions to this inbox. Never shown on the site.
-export const CONTACT_EMAIL = 'yakir.jesta@gmail.com';
+// Internal only: FormSubmit delivers form submissions to this inbox. Not shown on the pages,
+// but visible in the code. The activation email for this inbox contains an alias that can
+// replace the address here.
+export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/yakir.jesta@gmail.com';
 
-// Address shown to the public on the legal pages (forwards to the association's inbox).
+// Address shown to the public across the site (forwards to the association's inbox).
 export const PUBLIC_EMAIL = 'info@elite-cic.com';
 
 // WhatsApp Business short link: opens the chat without the phone number in the address.

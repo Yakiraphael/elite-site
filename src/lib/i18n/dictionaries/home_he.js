@@ -243,10 +243,10 @@ export default {
       { value: 'other', label: 'אחר' },
     ],
     submit: 'שליחת הפנייה', sending: 'שולח...',
+    sendError: 'הפנייה לא נשלחה. נסו שוב בעוד רגע, או כתבו לנו ישירות:',
     successTitle: 'פנייתך התקבלה',
     successDesc: 'תודה על פנייתך. צוות עילית ישראלית יחזור אליך בהקדם האפשרי.',
     emailSubject: 'פנייה חדשה מהאתר',
-    emailBody: 'פנייה חדשה התקבלה מאתר עילית ישראלית:',
     emailFields: { name: 'שם מלא', phone: 'טלפון', email: 'אימייל', role: 'תפקיד/קטגוריה', message: 'הודעה', notSpecified: 'לא צוין' },
   },
   footer: {
