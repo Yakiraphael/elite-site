@@ -5,7 +5,7 @@ export const SYSTEM_OPEN = false;
 
 export const SYSTEM_URL = import.meta.env.VITE_SYSTEM_URL || 'https://elite-israel.base44.app';
 // Internal only: FormSubmit delivers form submissions to this inbox. Never shown on the site.
-export const CONTACT_EMAIL = 'info@elite-cic.com';
+export const CONTACT_EMAIL = 'yakir.jesta@gmail.com';
 
 // Address shown to the public on the legal pages (forwards to the association's inbox).
 export const PUBLIC_EMAIL = 'info@elite-cic.com';
