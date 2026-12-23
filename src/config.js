@@ -4,8 +4,10 @@
 export const SYSTEM_OPEN = false;
 
 export const SYSTEM_URL = import.meta.env.VITE_SYSTEM_URL || 'https://elite-israel.base44.app';
-// FormSubmit's public alias for the mailbox that receives the forms (hides the real address).
-export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/0a3e046ecc454b56f8bb4f510f8a316d';
+// Internal only: FormSubmit delivers form submissions to this inbox. Not shown on the pages,
+// but visible in the code. The activation email for this inbox contains an alias that can
+// replace the address here.
+export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/yakir.jesta@gmail.com';
 
 // Address shown to the public across the site (forwards to the association's inbox).
 export const PUBLIC_EMAIL = 'info@elite-cic.com';
