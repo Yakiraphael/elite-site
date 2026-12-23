@@ -4,7 +4,8 @@
 export const SYSTEM_OPEN = false;
 
 export const SYSTEM_URL = import.meta.env.VITE_SYSTEM_URL || 'https://elite-israel.base44.app';
-export const CONTACT_EMAIL = 'info@elite-cic.com';
+// FormSubmit's public alias for the mailbox that receives the forms (hides the real address).
+export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/0a3e046ecc454b56f8bb4f510f8a316d';
 
-// Address shown to the public on the legal pages (forwards to the association's inbox).
+// Address shown to the public across the site (forwards to the association's inbox).
 export const PUBLIC_EMAIL = 'info@elite-cic.com';

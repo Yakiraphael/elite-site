@@ -243,10 +243,10 @@ export default {
       { value: 'other', label: 'Other' },
     ],
     submit: 'Send Inquiry', sending: 'Sending...',
+    sendError: 'Your message was not sent. Please try again in a moment, or email us directly:',
     successTitle: 'Your Inquiry Was Received',
     successDesc: 'Thank you for reaching out. The Elite Israeli team will get back to you as soon as possible.',
     emailSubject: 'New Inquiry from Website',
-    emailBody: 'A new inquiry was received from the Elite Israeli website:',
     emailFields: { name: 'Full Name', phone: 'Phone', email: 'Email', role: 'Role/Category', message: 'Message', notSpecified: 'Not specified' },
   },
   footer: {

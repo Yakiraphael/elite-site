@@ -1,3 +1,4 @@
+import { PUBLIC_EMAIL } from '@/config';
 import { useState } from 'react';
 import { Mail, MessageCircle, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -32,7 +33,7 @@ const SOCIALS = [
   { icon: LinkedInIcon, href: 'https://www.linkedin.com/company/elite-cic', key: 'linkedin', color: 'hover:bg-blue-700' },
   { icon: InstagramIcon, href: 'https://www.instagram.com/elite.israeli.cic/', key: 'instagram', color: 'hover:bg-pink-600' },
   { icon: WhatsAppIcon, href: 'https://wa.me/[removed]', key: 'whatsapp', color: 'hover:bg-green-600' },
-  { icon: Mail, href: 'mailto:info@elite-cic.com', key: 'mail', color: 'hover:bg-gold' },
+  { icon: Mail, href: `mailto:${PUBLIC_EMAIL}`, key: 'mail', color: 'hover:bg-gold' },
 ];
 
 export default function SocialFloat() {
