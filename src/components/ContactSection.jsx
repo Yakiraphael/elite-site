@@ -5,7 +5,7 @@ import { sendForm } from '@/lib/sendForm';
 import { Link } from 'react-router-dom';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 
-import { CONTACT_EMAIL as RECIPIENT } from '@/config';
+import { PUBLIC_EMAIL as RECIPIENT } from '@/config';
 
 export default function ContactSection() {
   const s = useHomeStrings();
