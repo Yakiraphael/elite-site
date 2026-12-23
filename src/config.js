@@ -9,3 +9,6 @@ export const CONTACT_EMAIL = 'info@elite-cic.com';
 
 // Address shown to the public on the legal pages (forwards to the association's inbox).
 export const PUBLIC_EMAIL = 'info@elite-cic.com';
+
+// WhatsApp Business short link: opens the chat without the phone number in the address.
+export const WHATSAPP_URL = 'https://wa.me/message/3ORNORL7LRGXA1';
